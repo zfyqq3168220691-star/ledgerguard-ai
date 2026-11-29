@@ -4,6 +4,11 @@
 .business-login form{display:grid;gap:16px}
 .business-login input{width:100%;margin-top:5px}
 .business-login button{margin:0}
+.business-login .demo-role-grid{grid-template-columns:1fr;gap:10px;margin:20px 0}
+.business-login .demo-role-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 12px;padding:12px;min-height:0;text-align:left}
+.business-login .demo-role-symbol{grid-row:span 2}
+.business-login .demo-role-card strong{font-size:16px}
+.business-login .demo-role-card small{grid-column:2}
 .login-brand{font-size:20px;font-weight:700}
 .business-nav-group{padding:10px 0}
 .business-nav-group>span{display:block;padding:8px 14px;color:#c2d3dc;font-size:12px;font-weight:700}
