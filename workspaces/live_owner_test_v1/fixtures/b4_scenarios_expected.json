@@ -1,0 +1,31 @@
+{
+  "version": "b4-synthetic-v1",
+  "expectations_defined_before_execution": {
+    "future": {
+      "original_amount": "20.00",
+      "result": "NO_ISSUE_FOUND",
+      "prepared": true
+    },
+    "correction": {
+      "original_amount": "20.00",
+      "result": "MISMATCH",
+      "required_code": "R_RATE"
+    },
+    "retained": {
+      "original_amount": "20.00",
+      "result": "NO_ISSUE_FOUND",
+      "prepared": false
+    },
+    "revoked": {
+      "original_amount": "20.00",
+      "result": "NO_ISSUE_FOUND",
+      "prepared": false
+    },
+    "missing": {
+      "original_amount": "20.00",
+      "result": "INSUFFICIENT_EVIDENCE",
+      "prepared": false
+    }
+  },
+  "financial_approval": "NOT_GRANTED"
+}

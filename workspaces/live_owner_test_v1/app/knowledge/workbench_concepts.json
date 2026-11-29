@@ -1,0 +1,28 @@
+{
+  "source_id": "user-concepts",
+  "document_version": "user-help-3.5.1-v1",
+  "origin_sha256": "45a29fdf22743c2ce45351b3804a268b5e84421c4127dd62d59f9b5788298790",
+  "selection_policy": "EXACT_FOUR_REVIEWED_PUBLIC_CONCEPTS_NO_OLD_PAGE_INSTRUCTIONS",
+  "sections": [
+    {
+      "section_id": "scope",
+      "title": "当前产品核查范围",
+      "content": "当前是合成数据PoC，仅核查重新贴标RELABELING、USD、PC、不含税净额。审核点是本轮检查清单；现有八类一致性规则不是企业全部财务审核要求。不要上传真实公司、客户或雇主资料。"
+    },
+    {
+      "section_id": "states",
+      "title": "区分四类状态",
+      "content": "原业务状态来自申请和WMS。系统稽核结果包括暂未发现异常、待复核异常、证据不足和不纳入常规稽核。人工状态是待处理、已确认异常、已驳回异常或需要补证。运行状态表示本轮执行是否完成。这些状态彼此独立，人工复核不覆盖规则结论。"
+    },
+    {
+      "section_id": "insufficient",
+      "title": "证据不足与需要补证",
+      "content": "“证据不足”是系统对关键资料缺失或关系无法确定的结果；“需要补证”是人工处理意见。缺完成量不能当0，DONE也不能替代数量证明。保留无法判断的问题，定位缺失字段并要求业务人员补充资料。"
+    },
+    {
+      "section_id": "authorization",
+      "title": "来源 关联 授权与审批的区别",
+      "content": "来源字段可验证只说明记录内容存在；是否属于当前费用要再核业务关系。候选关系不是确定关联，未签认草案或备注主张不能单独证明正式收费授权。不同操作编号不能直接认定不同业务任务，相似费用也不能直接认定重复收费。收费审批必须由获授权业务人员依据正式材料完成，本系统不执行。"
+    }
+  ]
+}

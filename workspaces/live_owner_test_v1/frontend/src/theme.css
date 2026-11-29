@@ -1,0 +1,54 @@
+/* Default theme keeps the existing workbench palette. Only new entry controls are shared. */
+:root[data-theme="default"]{color-scheme:light}
+.header-tools{display:flex;align-items:center;justify-content:flex-end;gap:18px;flex-wrap:wrap}.session-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.appearance-control{font-size:12px;margin:0;min-width:140px}.appearance-control select{font-size:12px;min-height:36px;margin-top:3px;padding:5px 9px}.login-panel{max-width:1020px;margin:34px auto;background:#fff;border:1px solid #c4d2dc;padding:32px}.login-intro h2{font-size:28px;margin-bottom:10px}.login-intro>p{color:#526773}.demo-role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0}.demo-role-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;margin:0;padding:24px 20px;min-height:245px;background:#f5f8fa;color:#20323e;border:2px solid #b2c5d1;border-radius:6px;gap:12px}.demo-role-card:hover{background:#e5f1f8;border-color:#17658c}.demo-role-card>strong{font-size:20px}.demo-role-card>span:not(.demo-role-symbol){font-size:13px;line-height:1.8}.demo-role-card>small{margin-top:auto;color:#12577b;font-weight:700}.demo-role-symbol{display:grid;place-items:center;width:42px;height:42px;background:#263e4c;color:#fff;border-radius:5px;font-size:18px;font-weight:700}.login-boundary{font-size:12px;color:#526773}.owner-login{margin-top:22px}.owner-login-form{max-width:460px;margin-top:18px}.owner-login-form>p{font-size:12px}.owner-login-form a{color:#12577b}.sidebar nav{margin-top:26px}
+@media(max-width:850px){.header-tools{gap:10px;align-items:flex-start}.login-panel{padding:22px;margin:20px 0}.demo-role-grid{gap:12px}.demo-role-card{padding:18px 14px}.appearance-control{min-width:125px}.session-tools{font-size:12px}}
+@media(max-width:600px){.demo-role-grid{grid-template-columns:1fr}.demo-role-card{min-height:170px;gap:8px}.login-intro h2{font-size:24px}.header-tools{flex-direction:column;align-items:flex-end}.session-tools{gap:4px}.session-tools>strong{max-width:140px;overflow-wrap:anywhere}}
+
+/* Linear-inspired adaptation: local Chinese fonts, sky-blue accent, no external assets. */
+:root[data-theme="linear"]{color-scheme:dark;--lg-bg:#0a0a0b;--lg-panel:#14171c;--lg-raised:#1c222a;--lg-border:#3a4553;--lg-text:#edf2f8;--lg-muted:#b4c1d0;--lg-blue:#29adff;color:var(--lg-text);background:var(--lg-bg)}
+:root[data-theme="linear"] body{background:var(--lg-bg);color:var(--lg-text)}
+:root[data-theme="linear"] :is(h1,h2,h3,h4,label,strong,dd){color:var(--lg-text)}
+:root[data-theme="linear"] :is(p,small,dt,header p,.chat-privacy,.chat-speaker,.chat-speaker time,.chat-query-state,.chat-top>span,.chat-pending,.chat-history-list small,.business-summary,.empty){color:var(--lg-muted)}
+:root[data-theme="linear"] :is(a,button.link,.chat-evidence summary){color:var(--lg-blue)}
+:root[data-theme="linear"] :is(button,a.button){background:var(--lg-blue);color:#07131c;border-color:var(--lg-blue);border-radius:6px;box-shadow:none;transition:none}
+:root[data-theme="linear"] :is(button,a.button):hover{background:#74caff;color:#07131c;border-color:#74caff}
+:root[data-theme="linear"] button:active{background:#1298eb}
+:root[data-theme="linear"] button:disabled{background:#242b34;border-color:#485465;color:#bec9d8;cursor:not-allowed}
+:root[data-theme="linear"] button.link{background:transparent;border:0;color:var(--lg-blue)}
+:root[data-theme="linear"] :is(button,input,select,textarea,a,summary):focus-visible{outline:3px solid var(--lg-blue);outline-offset:3px;box-shadow:none}
+:root[data-theme="linear"] :is(input:not([type=checkbox]),select,textarea){background:#10141a;color:var(--lg-text);border-color:#586779;border-radius:5px}
+:root[data-theme="linear"] :is(input,textarea)::placeholder{color:#a0adbd;opacity:1}
+:root[data-theme="linear"] input[type=checkbox]{accent-color:var(--lg-blue)}
+:root[data-theme="linear"] :is(select option,pre){background:#10141a;color:var(--lg-text)}
+:root[data-theme="linear"] .sidebar{background:#0d1117;color:var(--lg-text);border-right:1px solid var(--lg-border)}
+:root[data-theme="linear"] :is(.brand,.brand small){color:var(--lg-text)}
+:root[data-theme="linear"] .sidebar :is(nav button,.navigation-group summary){background:transparent;color:#c7d2df;border-radius:5px}
+:root[data-theme="linear"] .sidebar :is(nav button:hover,nav button.active,.navigation-group summary:hover){background:#1a2c3a;color:#f4f8ff}
+:root[data-theme="linear"] .sidebar nav button.active{box-shadow:inset 3px 0 var(--lg-blue)}
+:root[data-theme="linear"] .sidebar-foot{color:#aab7c7}
+:root[data-theme="linear"] :is(.login-panel,.login,.list,.intro,.detail,.content>section,.modal,.workbench-detail,.chat-layout,.chat-inspector,.investigation-source,.rag-source-view){background:var(--lg-panel);border-color:var(--lg-border);box-shadow:none}
+:root[data-theme="linear"] :is(.demo-role-card,.workbench-cards button,.project-metrics button,.next-actions,.case-progress>div,.shadow-panel,.disposition-panel,.billing-check,.trace button,.guide-layout nav button,.study-task-list button,.study-answer,.study-feedback){background:var(--lg-raised);color:var(--lg-text);border-color:var(--lg-border);box-shadow:none}
+:root[data-theme="linear"] .demo-role-card:hover{background:#203140;border-color:var(--lg-blue)}
+:root[data-theme="linear"] .demo-role-card small{color:var(--lg-blue)}
+:root[data-theme="linear"] .demo-role-symbol{background:#213c4f;color:#9edcff}
+:root[data-theme="linear"] :is(.project-metrics button:hover,.workbench-cards button[aria-pressed=true],.guide-layout nav button[aria-current=step]){background:#1d3c50;color:var(--lg-text);border-color:var(--lg-blue)}
+:root[data-theme="linear"] :is(.project-flow li::after,.project-journey>div>span){color:var(--lg-blue)}
+:root[data-theme="linear"] :is(th,.chat-history,.chat-composer,.chat-inline-form,.task-history,.task-contract,.investigation-output,.investigation-evidence article,.scope-provenance,.responsibility-panel){background:var(--lg-raised);color:var(--lg-text);border-color:var(--lg-border)}
+:root[data-theme="linear"] :is(td,th,details,dl,.compare,.case-overview,.typed-evidence,.findings>section,.human-finding,.version-delta,.case-timeline>li,.project-overview>section,.project-overview dl,.chat-top,.chat-fact-list>div,.chat-message,.context-help,fieldset){border-color:var(--lg-border)}
+:root[data-theme="linear"] .chat-history-list button{background:transparent;color:var(--lg-text);border-color:transparent}
+:root[data-theme="linear"] .chat-history-list button.selected{background:#1d3c50;border-color:#479dd2}
+:root[data-theme="linear"] .chat-message.rag-user{background:#182e40;border-color:#42647f;color:var(--lg-text)}
+:root[data-theme="linear"] .chat-copy{background:#25313e;border-color:#586779;color:var(--lg-text)}
+:root[data-theme="linear"] :is(.chat-fact-list strong,.project-overview dt,.case-keyfacts strong,.case-dimensions strong){color:var(--lg-text)}
+:root[data-theme="linear"] .modal-backdrop{background:#02060bd9}
+:root[data-theme="linear"] :is(.banner,.rag-boundary){background:#172c3e;border-color:#4f7692;color:#d8ecff}
+:root[data-theme="linear"] :is(.error,.chat-composer .error){background:#342025;border-color:#b66d73;color:#ffd0cc}
+:root[data-theme="linear"] :is(.warn,.chat-delete-confirm){background:#332b1b;border-color:#aa9055;color:#ffe6ad}
+:root[data-theme="linear"] .success{background:#183126;border-color:#5d9c7a;color:#c4f4da}
+:root[data-theme="linear"] :is(.kpis div,.investigation-grid>aside,.investigation-panel summary){background:var(--lg-raised);color:var(--lg-text);border-color:var(--lg-border)}
+:root[data-theme="linear"] .kpis span{color:var(--lg-muted)}
+:root[data-theme="linear"] :is([role=tab][aria-selected=true],.workbench-tabs button[aria-pressed=true],.tutorial-tabs button[aria-pressed=true]){background:#1d3c50;color:var(--lg-text);border-color:var(--lg-blue);box-shadow:inset 0 -3px var(--lg-blue)}
+:root[data-theme="linear"] button :is(strong,small,span){color:inherit}
+:root[data-theme="linear"] .investigation-download{background:var(--lg-blue);color:#07131c;border-radius:5px}
+:root[data-theme="linear"] :is(.error,.warn,.success,.banner,.rag-boundary) :is(p,small,code,strong,b){color:inherit}
+@media(prefers-reduced-motion:reduce){:root[data-theme="linear"] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,1641 @@
+{
+  "archive": {
+    "customer": {
+      "id": "CUSTOMER-5e38eb30b0486368",
+      "object_id": "C-2b69a250b0f93d7b",
+      "version": 1,
+      "kind": "customer",
+      "customer_id": "C-2b69a250b0f93d7b",
+      "warehouse_id": "WH-LA01",
+      "data": {
+        "name": "北栖户外",
+        "status": "ACTIVE"
+      }
+    },
+    "quote": {
+      "id": "QUOTE-434a162b29f2569f",
+      "object_id": "QUOTE-OBJ-24bb90bfeaf9ab3a",
+      "version": 2,
+      "kind": "quote",
+      "customer_id": "C-2b69a250b0f93d7b",
+      "warehouse_id": "WH-LA01",
+      "data": {
+        "status": "ACTIVE",
+        "unit_price": "0.20",
+        "valid_from": "2026-09-01",
+        "valid_to": "2026-09-30"
+      }
+    },
+    "request": {
+      "id": "REQUEST-8eb6d0d61cf15f8b",
+      "object_id": "REQ-62ac7bab8ac39ff5",
+      "version": 1,
+      "kind": "request",
+      "customer_id": "C-2b69a250b0f93d7b",
+      "warehouse_id": "WH-LA01",
+      "data": {
+        "status": "COMPLETED",
+        "sku": "V4-E2E-SKU-2",
+        "sho_id": "V4-E2E-SHO-2",
+        "service_day": "2026-09-11",
+        "requested_qty": "100"
+      }
+    },
+    "work": {
+      "id": "WORK-3c96a7ae05ba257d",
+      "object_id": "WORK-OBJ-5995507f549a8009",
+      "version": 1,
+      "kind": "work",
+      "customer_id": "C-2b69a250b0f93d7b",
+      "warehouse_id": "WH-LA01",
+      "data": {
+        "operation_id": "V4-E2E-OP-2",
+        "status": "DONE",
+        "completed_qty": null,
+        "evidence_ref": "IMPORTED_FILE_NOT_ATTESTED"
+      }
+    },
+    "batch": {
+      "id": "IMPORT_BATCH-OBJ-905bc55ddd8d92ee",
+      "counts": {
+        "total": 13,
+        "accepted": 13
+      },
+      "files": [
+        "service_orders.csv",
+        "service_order_lines.csv",
+        "wms_operations.csv",
+        "rate_cards.csv",
+        "fee_charges.csv"
+      ]
+    }
+  },
+  "charge": {
+    "id": "IMPORTED-72452c43053ae8be",
+    "object_id": "IMPORTED-OBJ-c17564600ef44a9e",
+    "version": 1,
+    "kind": "imported",
+    "customer_id": "C-2b69a250b0f93d7b",
+    "warehouse_id": "WH-LA01",
+    "data": {
+      "status": "IMPORTED_UNVERIFIED",
+      "charge_id": "V4-E2E-FEE-2",
+      "charge_date": "2026-09-11",
+      "fee_qty": "100",
+      "unit_price": "0.20",
+      "amount_ex_tax": "20.00",
+      "currency": "USD"
+    }
+  },
+  "initialAudit": {
+    "result": "INSUFFICIENT_EVIDENCE",
+    "findings": [
+      {
+        "code": "R_MISSING_EVIDENCE",
+        "explanation": "DONE 不等于数量证明；实际完成数量缺失",
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  "steps": [
+    {
+      "event_id": "EV-df7960ac8a62372c",
+      "at": "2026-11-22T03:40:31.576140+00:00",
+      "role": "FINANCE",
+      "reason": "完工报表未提供数量",
+      "version": 1,
+      "version_id": "TICKET-7b51252dfcaf88c2",
+      "related": [
+        {
+          "kind": "case",
+          "id": "CASE-76da7a3c4d908a04"
+        },
+        {
+          "kind": "run",
+          "id": "RUN-93f279826043b7db"
+        }
+      ],
+      "run": [
+        null,
+        "RUN-93f279826043b7db"
+      ],
+      "input": "INPUT-60ae3b5ecb82fe0c"
+    },
+    {
+      "event_id": "EV-68d87a74c6c7cbc5",
+      "at": "2026-11-22T03:40:35.384724+00:00",
+      "role": "WAREHOUSE",
+      "reason": "先提交凭证编号供财务确认",
+      "version": 2,
+      "version_id": "TICKET-43e4fbe386dbb538",
+      "related": [
+        {
+          "kind": "submission",
+          "id": "SUBMISSION-30f3713977224115"
+        }
+      ],
+      "run": [
+        "RUN-93f279826043b7db",
+        "RUN-93f279826043b7db"
+      ],
+      "input": "INPUT-60ae3b5ecb82fe0c"
+    },
+    {
+      "event_id": "EV-25ee6549c0f7fe18",
+      "at": "2026-11-22T03:40:37.616611+00:00",
+      "role": "FINANCE",
+      "reason": "凭证缺少完工数量，请补齐",
+      "version": 3,
+      "version_id": "TICKET-cc086b8736d8f730",
+      "related": [
+        {
+          "kind": "evidence_decision",
+          "id": "EVIDENCE_DECISION-61e2a0667f04ccd5"
+        }
+      ],
+      "run": [
+        "RUN-93f279826043b7db",
+        "RUN-93f279826043b7db"
+      ],
+      "input": "INPUT-60ae3b5ecb82fe0c"
+    },
+    {
+      "event_id": "EV-8c718eec640f994b",
+      "at": "2026-11-22T03:40:39.948097+00:00",
+      "role": "WAREHOUSE",
+      "reason": "补交现场登记的完工数量",
+      "version": 4,
+      "version_id": "TICKET-08ea405196f783c5",
+      "related": [
+        {
+          "kind": "submission",
+          "id": "SUBMISSION-a69147c7ecaf85c3"
+        }
+      ],
+      "run": [
+        "RUN-93f279826043b7db",
+        "RUN-93f279826043b7db"
+      ],
+      "input": "INPUT-60ae3b5ecb82fe0c"
+    },
+    {
+      "event_id": "EV-42ed60136a8d28d0",
+      "at": "2026-11-22T03:40:43.337522+00:00",
+      "role": "FINANCE",
+      "reason": "完工数量与仓库凭证相符",
+      "version": 5,
+      "version_id": "TICKET-18635dea10932eef",
+      "related": [
+        {
+          "kind": "evidence_decision",
+          "id": "EVIDENCE_DECISION-6a0260b4684b0f81"
+        },
+        {
+          "kind": "input",
+          "id": "INPUT-671cd18bd46cfd0d"
+        }
+      ],
+      "run": [
+        "RUN-93f279826043b7db",
+        "RUN-93f279826043b7db"
+      ],
+      "input": "INPUT-671cd18bd46cfd0d"
+    },
+    {
+      "event_id": "EV-b7498a85898cb038",
+      "at": "2026-11-22T03:40:45.077106+00:00",
+      "role": "FINANCE",
+      "reason": "按本次接纳的完工凭证稽核",
+      "version": 6,
+      "version_id": "TICKET-d56a2de85d48c4cf",
+      "related": [
+        {
+          "kind": "run",
+          "id": "RUN-d7f11f8fb296fdbe"
+        },
+        {
+          "kind": "reaudit_link",
+          "id": "REAUDIT_LINK-ba09713c8ce3654b"
+        }
+      ],
+      "run": [
+        "RUN-93f279826043b7db",
+        "RUN-d7f11f8fb296fdbe"
+      ],
+      "input": "INPUT-671cd18bd46cfd0d"
+    },
+    {
+      "event_id": "EV-ac5e62c4700c70a9",
+      "at": "2026-11-22T03:40:46.818845+00:00",
+      "role": "FINANCE",
+      "reason": "重新稽核无差异，完工依据已齐",
+      "version": 5,
+      "version_id": "CASE-cd78fb2d5071d936",
+      "related": [
+        {
+          "kind": "imported",
+          "id": "IMPORTED-72452c43053ae8be"
+        },
+        {
+          "kind": "input",
+          "id": "INPUT-671cd18bd46cfd0d"
+        },
+        {
+          "kind": "run",
+          "id": "RUN-d7f11f8fb296fdbe"
+        },
+        {
+          "kind": "review",
+          "id": "REVIEW-49419a0f9a99eb73"
+        }
+      ],
+      "run": [
+        "RUN-d7f11f8fb296fdbe",
+        "RUN-d7f11f8fb296fdbe"
+      ],
+      "input": "INPUT-671cd18bd46cfd0d"
+    },
+    {
+      "event_id": "EV-e84bab4d30221218",
+      "at": "2026-11-22T03:40:52.597136+00:00",
+      "role": "SUPERVISOR",
+      "reason": "核对完工依据和财务复核后结案",
+      "version": 8,
+      "version_id": "TICKET-3c4f918e4627a7a7",
+      "related": [
+        {
+          "kind": "closure",
+          "id": "CLOSURE-86e7fdba10a21ecc"
+        }
+      ],
+      "run": [
+        "RUN-d7f11f8fb296fdbe",
+        "RUN-d7f11f8fb296fdbe"
+      ],
+      "input": "INPUT-671cd18bd46cfd0d"
+    }
+  ],
+  "views": {
+    "finance": {
+      "id": "CASE-OBJ-96343977a1ad321d",
+      "version_id": "CASE-68861d1f52caade7",
+      "version": 6,
+      "kind": "case",
+      "customer_name": "北栖户外",
+      "warehouse_id": "WH-LA01",
+      "ids": {
+        "case_id": "CASE-OBJ-96343977a1ad321d",
+        "coverage_finding_id": null,
+        "request_id": "REQ-62ac7bab8ac39ff5",
+        "work_version_id": "WORK-81ee71dce2de582c",
+        "operation_id": "V4-E2E-OP-2",
+        "sho_id": "V4-E2E-SHO-2",
+        "sku": "V4-E2E-SKU-2",
+        "charge_id": "V4-E2E-FEE-2",
+        "charge_object_id": "IMPORTED-OBJ-c17564600ef44a9e",
+        "service_request_id": "REQ-62ac7bab8ac39ff5"
+      },
+      "status": "CLOSED",
+      "status_label": "规定子问题已关闭",
+      "owner_role": "NONE",
+      "owner_label": "当前无需处理",
+      "owner_id": null,
+      "updated_at": "2026-11-22T03:40:52.597136+00:00",
+      "business_issue": "费用与当前稽核输入一致",
+      "business_branch": "CLEAN",
+      "done": true,
+      "amount": {
+        "original": "20.00",
+        "currency": "USD",
+        "reported_correction": null
+      },
+      "submitted_evidence": {
+        "id": "SUBMISSION-a69147c7ecaf85c3",
+        "fields": {
+          "completed_qty": "100",
+          "document_ref": "V4-RECEIPT-100",
+          "operation_id": "V4-E2E-OP-2",
+          "sho_id": "V4-E2E-SHO-2",
+          "sku": "V4-E2E-SKU-2",
+          "work_id": "WORK-3c96a7ae05ba257d"
+        },
+        "submitted_by": "warehouse",
+        "submitted_at": "2026-11-22T03:40:39.945983+00:00"
+      },
+      "current_input_id": "INPUT-671cd18bd46cfd0d",
+      "current_run_id": "RUN-d7f11f8fb296fdbe",
+      "field_changes": [
+        {
+          "field": "completed_qty",
+          "title": "完成数量",
+          "original": null,
+          "current": "100",
+          "changed": true,
+          "comparison": "CHANGED",
+          "original_input_id": "INPUT-60ae3b5ecb82fe0c",
+          "current_input_id": "INPUT-671cd18bd46cfd0d",
+          "original_source": {
+            "file": "wms_operations.csv",
+            "object_version_id": "WORK-3c96a7ae05ba257d",
+            "row": 4,
+            "sha256": "ac87506d5da3e9590a4cb7a3b0d4e663f3ca3cddcc4f0848e999b9b3dd8207d1",
+            "sheet": "wms_operations",
+            "source_record_id": "V4-E2E-OP-2",
+            "source_type": "wms_operations"
+          },
+          "current_source": {
+            "file": "SUBMISSION-a69147c7ecaf85c3.json",
+            "object_version_id": "SUBMISSION-a69147c7ecaf85c3",
+            "row": 1,
+            "sha256": "93e46e5afdf560ad7237ceb5583d97c63b808d1adecd7e0148ef7cbd34abe756",
+            "sheet": "structured_receipt",
+            "submission_id": "SUBMISSION-a69147c7ecaf85c3"
+          },
+          "source_version": "SUBMISSION-a69147c7ecaf85c3",
+          "status": "当前输入；规则运行已保存",
+          "accepted": {
+            "value": "100",
+            "submission_id": "SUBMISSION-a69147c7ecaf85c3",
+            "decision_id": "EVIDENCE_DECISION-6a0260b4684b0f81",
+            "submitted_at": "2026-11-22T03:40:39.945983+00:00",
+            "accepted_at": "2026-11-22T03:40:43.329942+00:00",
+            "actor": "warehouse",
+            "decided_by": "finance",
+            "status": "ACCEPT",
+            "scope": "模拟调查接纳，不是收费授权"
+          },
+          "candidates": [],
+          "candidate_selection": "EXPLICIT_ACTIVE_SUBMISSION_POINTERS",
+          "current_missing": false
+        },
+        {
+          "field": "fee_qty",
+          "title": "收费数量",
+          "original": "100",
+          "current": "100",
+          "changed": false,
+          "comparison": "SAME",
+          "original_input_id": "INPUT-60ae3b5ecb82fe0c",
+          "current_input_id": "INPUT-671cd18bd46cfd0d",
+          "original_source": {
+            "file": "fee_charges.csv",
+            "object_version_id": "IMPORTED-72452c43053ae8be",
+            "row": 4,
+            "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9",
+            "sheet": "fee_charges",
+            "source_record_id": "V4-E2E-FEE-2",
+            "source_type": "fee_charges"
+          },
+          "current_source": {
+            "file": "fee_charges.csv",
+            "object_version_id": "IMPORTED-72452c43053ae8be",
+            "row": 4,
+            "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9",
+            "sheet": "fee_charges",
+            "source_record_id": "V4-E2E-FEE-2",
+            "source_type": "fee_charges"
+          },
+          "source_version": "IMPORTED-72452c43053ae8be",
+          "status": "当前输入；规则运行已保存",
+          "accepted": null,
+          "candidates": [],
+          "candidate_selection": "EXPLICIT_ACTIVE_SUBMISSION_POINTERS",
+          "current_missing": false
+        },
+        {
+          "field": "operation_id",
+          "title": "作业编号",
+          "original": "V4-E2E-OP-2",
+          "current": "V4-E2E-OP-2",
+          "changed": false,
+          "comparison": "SAME",
+          "original_input_id": "INPUT-60ae3b5ecb82fe0c",
+          "current_input_id": "INPUT-671cd18bd46cfd0d",
+          "original_source": {
+            "file": "wms_operations.csv",
+            "object_version_id": "WORK-3c96a7ae05ba257d",
+            "row": 4,
+            "sha256": "ac87506d5da3e9590a4cb7a3b0d4e663f3ca3cddcc4f0848e999b9b3dd8207d1",
+            "sheet": "wms_operations",
+            "source_record_id": "V4-E2E-OP-2",
+            "source_type": "wms_operations"
+          },
+          "current_source": {
+            "file": "wms_operations.csv",
+            "object_version_id": "WORK-81ee71dce2de582c",
+            "row": 4,
+            "sha256": "ac87506d5da3e9590a4cb7a3b0d4e663f3ca3cddcc4f0848e999b9b3dd8207d1",
+            "sheet": "wms_operations",
+            "source_record_id": "V4-E2E-OP-2",
+            "source_type": "wms_operations"
+          },
+          "source_version": "WORK-81ee71dce2de582c",
+          "status": "当前输入；规则运行已保存",
+          "accepted": null,
+          "candidates": [],
+          "candidate_selection": "EXPLICIT_ACTIVE_SUBMISSION_POINTERS",
+          "current_missing": false
+        },
+        {
+          "field": "unit_price",
+          "title": "收费单价",
+          "original": "0.20",
+          "current": "0.20",
+          "changed": false,
+          "comparison": "SAME",
+          "original_input_id": "INPUT-60ae3b5ecb82fe0c",
+          "current_input_id": "INPUT-671cd18bd46cfd0d",
+          "original_source": {
+            "file": "fee_charges.csv",
+            "object_version_id": "IMPORTED-72452c43053ae8be",
+            "row": 4,
+            "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9",
+            "sheet": "fee_charges",
+            "source_record_id": "V4-E2E-FEE-2",
+            "source_type": "fee_charges"
+          },
+          "current_source": {
+            "file": "fee_charges.csv",
+            "object_version_id": "IMPORTED-72452c43053ae8be",
+            "row": 4,
+            "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9",
+            "sheet": "fee_charges",
+            "source_record_id": "V4-E2E-FEE-2",
+            "source_type": "fee_charges"
+          },
+          "source_version": "IMPORTED-72452c43053ae8be",
+          "status": "当前输入；规则运行已保存",
+          "accepted": null,
+          "candidates": [],
+          "candidate_selection": "EXPLICIT_ACTIVE_SUBMISSION_POINTERS",
+          "current_missing": false
+        },
+        {
+          "field": "amount_ex_tax",
+          "title": "原费用金额",
+          "original": "20.00",
+          "current": "20.00",
+          "changed": false,
+          "comparison": "SAME",
+          "original_input_id": "INPUT-60ae3b5ecb82fe0c",
+          "current_input_id": "INPUT-671cd18bd46cfd0d",
+          "original_source": {
+            "file": "fee_charges.csv",
+            "object_version_id": "IMPORTED-72452c43053ae8be",
+            "row": 4,
+            "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9",
+            "sheet": "fee_charges",
+            "source_record_id": "V4-E2E-FEE-2",
+            "source_type": "fee_charges"
+          },
+          "current_source": {
+            "file": "fee_charges.csv",
+            "object_version_id": "IMPORTED-72452c43053ae8be",
+            "row": 4,
+            "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9",
+            "sheet": "fee_charges",
+            "source_record_id": "V4-E2E-FEE-2",
+            "source_type": "fee_charges"
+          },
+          "source_version": "IMPORTED-72452c43053ae8be",
+          "status": "当前输入；规则运行已保存",
+          "accepted": null,
+          "candidates": [],
+          "candidate_selection": "EXPLICIT_ACTIVE_SUBMISSION_POINTERS",
+          "current_missing": false
+        }
+      ],
+      "input_versions": [
+        {
+          "input_id": "INPUT-60ae3b5ecb82fe0c",
+          "run_id": "RUN-93f279826043b7db",
+          "created_at": "2026-11-22T03:40:30.651327+00:00",
+          "actor": "finance",
+          "role": "FINANCE",
+          "completed_qty": null,
+          "fee_qty": "100",
+          "operation_id": "V4-E2E-OP-2",
+          "source_version": "WORK-3c96a7ae05ba257d",
+          "state": "历史输入，保留",
+          "adoption": "已进入明确的稽核输入，真实性仍为合成声明",
+          "unit_price": "0.20",
+          "amount_ex_tax": "20.00"
+        },
+        {
+          "input_id": "INPUT-671cd18bd46cfd0d",
+          "run_id": "RUN-d7f11f8fb296fdbe",
+          "created_at": "2026-11-22T03:40:43.335127+00:00",
+          "actor": "finance",
+          "role": "FINANCE",
+          "completed_qty": "100",
+          "fee_qty": "100",
+          "operation_id": "V4-E2E-OP-2",
+          "source_version": "SUBMISSION-a69147c7ecaf85c3",
+          "state": "当前采用并已运行",
+          "adoption": "已进入明确的稽核输入，真实性仍为合成声明",
+          "unit_price": "0.20",
+          "amount_ex_tax": "20.00"
+        }
+      ],
+      "candidate_materials": [
+        {
+          "id": "SUBMISSION-30f3713977224115",
+          "kind": "submission",
+          "at": "2026-11-22T03:40:35.383208+00:00",
+          "actor": "warehouse",
+          "qty": null,
+          "document": "V4-UNFINISHED",
+          "adoption": "RETURN",
+          "reason": "凭证缺少完工数量，请补齐"
+        },
+        {
+          "id": "SUBMISSION-a69147c7ecaf85c3",
+          "kind": "submission",
+          "at": "2026-11-22T03:40:39.945983+00:00",
+          "actor": "warehouse",
+          "qty": "100",
+          "document": "V4-RECEIPT-100",
+          "adoption": "ACCEPT",
+          "reason": "完工数量与仓库凭证相符"
+        }
+      ],
+      "findings": [],
+      "evidence": [
+        {
+          "file": "fee_charges.csv",
+          "sheet": "fee_charges",
+          "row": 4,
+          "source_record_id": "V4-E2E-FEE-2",
+          "object_version_id": "IMPORTED-72452c43053ae8be",
+          "field": "charge_id",
+          "value": "V4-E2E-FEE-2",
+          "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9"
+        },
+        {
+          "file": "service_orders.csv",
+          "sheet": "service_orders",
+          "row": 4,
+          "source_record_id": "V4-E2E-SHO-2",
+          "object_version_id": "REQUEST-8eb6d0d61cf15f8b",
+          "field": "sho_id",
+          "value": "V4-E2E-SHO-2",
+          "sha256": "336f86de7c7aa2176fd181fbe898d130926cfd75a514ae26b98b0eeb7425e59d"
+        },
+        {
+          "file": "service_order_lines.csv",
+          "sheet": "service_order_lines",
+          "row": 4,
+          "source_record_id": "V4-E2E-L-2",
+          "object_version_id": "LINE-48454a40df8c9de5",
+          "field": "fee_qty",
+          "value": "100",
+          "sha256": "0bbd6003187bfe8c44129b6a1f9b0f9e55c3a63df979a6539637ce46c285247e"
+        },
+        {
+          "file": "SUBMISSION-a69147c7ecaf85c3.json",
+          "sheet": "structured_receipt",
+          "row": 1,
+          "source_record_id": "V4-E2E-OP-2",
+          "object_version_id": "SUBMISSION-a69147c7ecaf85c3",
+          "field": "completed_qty",
+          "value": "100",
+          "sha256": "93e46e5afdf560ad7237ceb5583d97c63b808d1adecd7e0148ef7cbd34abe756"
+        },
+        {
+          "file": "fee_charges.csv",
+          "sheet": "fee_charges",
+          "row": 4,
+          "source_record_id": "V4-E2E-FEE-2",
+          "object_version_id": "IMPORTED-72452c43053ae8be",
+          "field": "fee_qty",
+          "value": "100",
+          "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9"
+        },
+        {
+          "file": "fee_charges.csv",
+          "sheet": "fee_charges",
+          "row": 4,
+          "source_record_id": "V4-E2E-FEE-2",
+          "object_version_id": "IMPORTED-72452c43053ae8be",
+          "field": "unit_price",
+          "value": "0.20",
+          "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9"
+        },
+        {
+          "file": "fee_charges.csv",
+          "sheet": "fee_charges",
+          "row": 4,
+          "source_record_id": "V4-E2E-FEE-2",
+          "object_version_id": "IMPORTED-72452c43053ae8be",
+          "field": "amount_ex_tax",
+          "value": "20.00",
+          "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9"
+        },
+        {
+          "file": "QUOTE-434a162b29f2569f.json",
+          "sheet": "quote",
+          "row": 1,
+          "source_record_id": "QUOTE-OBJ-24bb90bfeaf9ab3a",
+          "object_version_id": "QUOTE-434a162b29f2569f",
+          "field": "unit_price",
+          "value": "0.20",
+          "sha256": "4fec9ff71957f13f11deff86a266ee788f2ff44e4d6dffb87e234c7254f69613"
+        }
+      ],
+      "related_objects": [
+        {
+          "id": "SUBMISSION-a69147c7ecaf85c3",
+          "object_id": "SUBMISSION-OBJ-95532496308edf81",
+          "kind": "submission",
+          "version": 1,
+          "relation": "明确版本引用",
+          "actor": "warehouse",
+          "role": "WAREHOUSE"
+        },
+        {
+          "id": "IMPORTED-72452c43053ae8be",
+          "object_id": "IMPORTED-OBJ-c17564600ef44a9e",
+          "kind": "imported",
+          "version": 1,
+          "relation": "明确版本引用",
+          "actor": "finance",
+          "role": "FINANCE"
+        },
+        {
+          "id": "WORK-81ee71dce2de582c",
+          "object_id": "WORK-OBJ-5995507f549a8009",
+          "kind": "work",
+          "version": 2,
+          "relation": "明确版本引用",
+          "actor": "finance",
+          "role": "FINANCE"
+        }
+      ],
+      "sources": {
+        "SUBMISSION-a69147c7ecaf85c3": {
+          "record": {
+            "id": "SUBMISSION-a69147c7ecaf85c3",
+            "kind": "submission",
+            "version": 1
+          },
+          "fields": {
+            "completed_qty": "100",
+            "document_ref": "V4-RECEIPT-100",
+            "operation_id": "V4-E2E-OP-2",
+            "sho_id": "V4-E2E-SHO-2",
+            "sku": "V4-E2E-SKU-2",
+            "work_id": "WORK-3c96a7ae05ba257d"
+          },
+          "location": {
+            "file": "SUBMISSION-a69147c7ecaf85c3.json",
+            "sheet": "submission",
+            "row": 1
+          },
+          "notice": "当前案件的关联证据。"
+        },
+        "IMPORTED-72452c43053ae8be": {
+          "record": {
+            "id": "IMPORTED-72452c43053ae8be",
+            "kind": "imported",
+            "version": 1
+          },
+          "fields": {
+            "amount_ex_tax": "20.00",
+            "business_authorization": "NOT_VERIFIED",
+            "charge_date": "2026-09-11",
+            "charge_id": "V4-E2E-FEE-2",
+            "currency": "USD",
+            "fee_description": "合成贴标",
+            "fee_qty": "100",
+            "fee_type_code": "RELABELING",
+            "financial_approval": "NOT_GRANTED",
+            "import_batch_id": "IMPORT_BATCH-OBJ-905bc55ddd8d92ee",
+            "is_invoiced": false,
+            "note": "原始合成费用",
+            "operation_id": "V4-E2E-OP-2",
+            "organization_id": "ORG-01",
+            "origin": "IMPORTED",
+            "provenance": "EXTERNAL_IMPORTED_CONTEXT",
+            "quote_id": "QUOTE-434a162b29f2569f",
+            "request_id": "REQUEST-8eb6d0d61cf15f8b",
+            "request_object_id": "REQ-62ac7bab8ac39ff5",
+            "sho_id": "V4-E2E-SHO-2",
+            "sku": "V4-E2E-SKU-2",
+            "source_document": "fee_charges.csv",
+            "status": "IMPORTED_UNVERIFIED",
+            "unit": "PC",
+            "unit_price": "0.20",
+            "warehouse_id": "WH-LA01",
+            "work_id": "WORK-3c96a7ae05ba257d"
+          },
+          "location": {
+            "file": "fee_charges.csv",
+            "row": 4,
+            "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9",
+            "sheet": "fee_charges",
+            "source_record_id": "V4-E2E-FEE-2",
+            "source_type": "fee_charges"
+          },
+          "notice": "当前案件的关联证据。"
+        },
+        "WORK-81ee71dce2de582c": {
+          "record": {
+            "id": "WORK-81ee71dce2de582c",
+            "kind": "work",
+            "version": 2
+          },
+          "fields": {
+            "attested": false,
+            "business_authorization": "NOT_VERIFIED",
+            "completed_at": "2026-09-11T10:00:00Z",
+            "completed_qty": "100",
+            "evidence_ref": "IMPORTED_FILE_NOT_ATTESTED",
+            "fee_type_code": "RELABELING",
+            "import_batch_id": "IMPORT_BATCH-OBJ-905bc55ddd8d92ee",
+            "note": "合成独立预期100件",
+            "operation_id": "V4-E2E-OP-2",
+            "organization_id": "ORG-01",
+            "provenance": "EXTERNAL_IMPORTED_CONTEXT",
+            "quantity_validation": "SIMULATED_ACCEPTED",
+            "request_id": "REQUEST-8eb6d0d61cf15f8b",
+            "request_object_id": "REQ-62ac7bab8ac39ff5",
+            "sho_id": "V4-E2E-SHO-2",
+            "sku": "V4-E2E-SKU-2",
+            "status": "DONE",
+            "warehouse_id": "WH-LA01"
+          },
+          "location": {
+            "file": "wms_operations.csv",
+            "row": 4,
+            "sha256": "ac87506d5da3e9590a4cb7a3b0d4e663f3ca3cddcc4f0848e999b9b3dd8207d1",
+            "sheet": "wms_operations",
+            "source_record_id": "V4-E2E-OP-2",
+            "source_type": "wms_operations"
+          },
+          "notice": "当前案件的关联证据。"
+        }
+      }
+    },
+    "warehouse": {
+      "id": "CASE-OBJ-96343977a1ad321d",
+      "version_id": "CASE-68861d1f52caade7",
+      "version": 6,
+      "kind": "case",
+      "customer_name": "北栖户外",
+      "warehouse_id": "WH-LA01",
+      "ids": {
+        "case_id": "CASE-OBJ-96343977a1ad321d",
+        "coverage_finding_id": null,
+        "request_id": "REQ-62ac7bab8ac39ff5",
+        "work_version_id": "WORK-81ee71dce2de582c",
+        "operation_id": "V4-E2E-OP-2",
+        "sho_id": "V4-E2E-SHO-2",
+        "sku": "V4-E2E-SKU-2",
+        "charge_id": "V4-E2E-FEE-2",
+        "charge_object_id": "IMPORTED-OBJ-c17564600ef44a9e",
+        "service_request_id": "REQ-62ac7bab8ac39ff5"
+      },
+      "status": "CLOSED",
+      "status_label": "规定子问题已关闭",
+      "owner_role": "NONE",
+      "owner_label": "当前无需处理",
+      "owner_id": null,
+      "updated_at": "2026-11-22T03:40:52.597136+00:00",
+      "business_issue": "核对作业 V4-E2E-OP-2 的完工凭证",
+      "business_branch": "SUPPLEMENT",
+      "done": true,
+      "amount": null,
+      "submitted_evidence": {
+        "id": "SUBMISSION-a69147c7ecaf85c3",
+        "fields": {
+          "completed_qty": "100",
+          "document_ref": "V4-RECEIPT-100",
+          "operation_id": "V4-E2E-OP-2",
+          "sho_id": "V4-E2E-SHO-2",
+          "sku": "V4-E2E-SKU-2",
+          "work_id": "WORK-3c96a7ae05ba257d"
+        },
+        "submitted_by": "warehouse",
+        "submitted_at": "2026-11-22T03:40:39.945983+00:00"
+      },
+      "current_input_id": "INPUT-671cd18bd46cfd0d",
+      "current_run_id": "RUN-d7f11f8fb296fdbe",
+      "field_changes": [
+        {
+          "field": "completed_qty",
+          "title": "完成数量",
+          "original": null,
+          "current": "100",
+          "changed": true,
+          "comparison": "CHANGED",
+          "original_input_id": "INPUT-60ae3b5ecb82fe0c",
+          "current_input_id": "INPUT-671cd18bd46cfd0d",
+          "original_source": {
+            "file": "wms_operations.csv",
+            "object_version_id": "WORK-3c96a7ae05ba257d",
+            "row": 4,
+            "sha256": "ac87506d5da3e9590a4cb7a3b0d4e663f3ca3cddcc4f0848e999b9b3dd8207d1",
+            "sheet": "wms_operations",
+            "source_record_id": "V4-E2E-OP-2",
+            "source_type": "wms_operations"
+          },
+          "current_source": {
+            "file": "SUBMISSION-a69147c7ecaf85c3.json",
+            "object_version_id": "SUBMISSION-a69147c7ecaf85c3",
+            "row": 1,
+            "sha256": "93e46e5afdf560ad7237ceb5583d97c63b808d1adecd7e0148ef7cbd34abe756",
+            "sheet": "structured_receipt",
+            "submission_id": "SUBMISSION-a69147c7ecaf85c3"
+          },
+          "source_version": "SUBMISSION-a69147c7ecaf85c3",
+          "status": "当前输入；规则运行已保存",
+          "accepted": {
+            "value": "100",
+            "submission_id": "SUBMISSION-a69147c7ecaf85c3",
+            "decision_id": "EVIDENCE_DECISION-6a0260b4684b0f81",
+            "submitted_at": "2026-11-22T03:40:39.945983+00:00",
+            "accepted_at": "2026-11-22T03:40:43.329942+00:00",
+            "actor": "warehouse",
+            "decided_by": "finance",
+            "status": "ACCEPT",
+            "scope": "模拟调查接纳，不是收费授权"
+          },
+          "candidates": [],
+          "candidate_selection": "EXPLICIT_ACTIVE_SUBMISSION_POINTERS",
+          "current_missing": false
+        },
+        {
+          "field": "fee_qty",
+          "title": "收费数量",
+          "original": "100",
+          "current": "100",
+          "changed": false,
+          "comparison": "SAME",
+          "original_input_id": "INPUT-60ae3b5ecb82fe0c",
+          "current_input_id": "INPUT-671cd18bd46cfd0d",
+          "original_source": {
+            "file": "fee_charges.csv",
+            "object_version_id": "IMPORTED-72452c43053ae8be",
+            "row": 4,
+            "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9",
+            "sheet": "fee_charges",
+            "source_record_id": "V4-E2E-FEE-2",
+            "source_type": "fee_charges"
+          },
+          "current_source": {
+            "file": "fee_charges.csv",
+            "object_version_id": "IMPORTED-72452c43053ae8be",
+            "row": 4,
+            "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9",
+            "sheet": "fee_charges",
+            "source_record_id": "V4-E2E-FEE-2",
+            "source_type": "fee_charges"
+          },
+          "source_version": "IMPORTED-72452c43053ae8be",
+          "status": "当前输入；规则运行已保存",
+          "accepted": null,
+          "candidates": [],
+          "candidate_selection": "EXPLICIT_ACTIVE_SUBMISSION_POINTERS",
+          "current_missing": false
+        },
+        {
+          "field": "operation_id",
+          "title": "作业编号",
+          "original": "V4-E2E-OP-2",
+          "current": "V4-E2E-OP-2",
+          "changed": false,
+          "comparison": "SAME",
+          "original_input_id": "INPUT-60ae3b5ecb82fe0c",
+          "current_input_id": "INPUT-671cd18bd46cfd0d",
+          "original_source": {
+            "file": "wms_operations.csv",
+            "object_version_id": "WORK-3c96a7ae05ba257d",
+            "row": 4,
+            "sha256": "ac87506d5da3e9590a4cb7a3b0d4e663f3ca3cddcc4f0848e999b9b3dd8207d1",
+            "sheet": "wms_operations",
+            "source_record_id": "V4-E2E-OP-2",
+            "source_type": "wms_operations"
+          },
+          "current_source": {
+            "file": "wms_operations.csv",
+            "object_version_id": "WORK-81ee71dce2de582c",
+            "row": 4,
+            "sha256": "ac87506d5da3e9590a4cb7a3b0d4e663f3ca3cddcc4f0848e999b9b3dd8207d1",
+            "sheet": "wms_operations",
+            "source_record_id": "V4-E2E-OP-2",
+            "source_type": "wms_operations"
+          },
+          "source_version": "WORK-81ee71dce2de582c",
+          "status": "当前输入；规则运行已保存",
+          "accepted": null,
+          "candidates": [],
+          "candidate_selection": "EXPLICIT_ACTIVE_SUBMISSION_POINTERS",
+          "current_missing": false
+        }
+      ],
+      "input_versions": [
+        {
+          "input_id": "INPUT-60ae3b5ecb82fe0c",
+          "run_id": "RUN-93f279826043b7db",
+          "created_at": "2026-11-22T03:40:30.651327+00:00",
+          "actor": "finance",
+          "role": "FINANCE",
+          "completed_qty": null,
+          "fee_qty": "100",
+          "operation_id": "V4-E2E-OP-2",
+          "source_version": "WORK-3c96a7ae05ba257d",
+          "state": "历史输入，保留",
+          "adoption": "已进入明确的稽核输入，真实性仍为合成声明"
+        },
+        {
+          "input_id": "INPUT-671cd18bd46cfd0d",
+          "run_id": "RUN-d7f11f8fb296fdbe",
+          "created_at": "2026-11-22T03:40:43.335127+00:00",
+          "actor": "finance",
+          "role": "FINANCE",
+          "completed_qty": "100",
+          "fee_qty": "100",
+          "operation_id": "V4-E2E-OP-2",
+          "source_version": "SUBMISSION-a69147c7ecaf85c3",
+          "state": "当前采用并已运行",
+          "adoption": "已进入明确的稽核输入，真实性仍为合成声明"
+        }
+      ],
+      "candidate_materials": [
+        {
+          "id": "SUBMISSION-30f3713977224115",
+          "kind": "submission",
+          "at": "2026-11-22T03:40:35.383208+00:00",
+          "actor": "warehouse",
+          "qty": null,
+          "document": "V4-UNFINISHED",
+          "adoption": "RETURN",
+          "reason": "凭证缺少完工数量，请补齐"
+        },
+        {
+          "id": "SUBMISSION-a69147c7ecaf85c3",
+          "kind": "submission",
+          "at": "2026-11-22T03:40:39.945983+00:00",
+          "actor": "warehouse",
+          "qty": "100",
+          "document": "V4-RECEIPT-100",
+          "adoption": "ACCEPT",
+          "reason": "完工数量与仓库凭证相符"
+        }
+      ],
+      "findings": [],
+      "evidence": [
+        {
+          "file": "service_orders.csv",
+          "sheet": "service_orders",
+          "row": 4,
+          "source_record_id": "V4-E2E-SHO-2",
+          "object_version_id": "REQUEST-8eb6d0d61cf15f8b",
+          "field": "sho_id",
+          "value": "V4-E2E-SHO-2",
+          "sha256": "336f86de7c7aa2176fd181fbe898d130926cfd75a514ae26b98b0eeb7425e59d"
+        },
+        {
+          "file": "service_order_lines.csv",
+          "sheet": "service_order_lines",
+          "row": 4,
+          "source_record_id": "V4-E2E-L-2",
+          "object_version_id": "LINE-48454a40df8c9de5",
+          "field": "fee_qty",
+          "value": "100",
+          "sha256": "0bbd6003187bfe8c44129b6a1f9b0f9e55c3a63df979a6539637ce46c285247e"
+        },
+        {
+          "file": "SUBMISSION-a69147c7ecaf85c3.json",
+          "sheet": "structured_receipt",
+          "row": 1,
+          "source_record_id": "V4-E2E-OP-2",
+          "object_version_id": "SUBMISSION-a69147c7ecaf85c3",
+          "field": "completed_qty",
+          "value": "100",
+          "sha256": "93e46e5afdf560ad7237ceb5583d97c63b808d1adecd7e0148ef7cbd34abe756"
+        },
+        {
+          "file": "fee_charges.csv",
+          "sheet": "fee_charges",
+          "row": 4,
+          "source_record_id": "V4-E2E-FEE-2",
+          "object_version_id": "IMPORTED-72452c43053ae8be",
+          "field": "fee_qty",
+          "value": "100",
+          "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9"
+        }
+      ],
+      "related_objects": [
+        {
+          "id": "SUBMISSION-a69147c7ecaf85c3",
+          "object_id": "SUBMISSION-OBJ-95532496308edf81",
+          "kind": "submission",
+          "version": 1,
+          "relation": "明确版本引用",
+          "actor": "warehouse",
+          "role": "WAREHOUSE"
+        },
+        {
+          "id": "WORK-81ee71dce2de582c",
+          "object_id": "WORK-OBJ-5995507f549a8009",
+          "kind": "work",
+          "version": 2,
+          "relation": "明确版本引用",
+          "actor": "finance",
+          "role": "FINANCE"
+        }
+      ],
+      "sources": {
+        "SUBMISSION-a69147c7ecaf85c3": {
+          "record": {
+            "id": "SUBMISSION-a69147c7ecaf85c3",
+            "kind": "submission",
+            "version": 1
+          },
+          "fields": {
+            "completed_qty": "100",
+            "document_ref": "V4-RECEIPT-100",
+            "operation_id": "V4-E2E-OP-2",
+            "sho_id": "V4-E2E-SHO-2",
+            "sku": "V4-E2E-SKU-2",
+            "work_id": "WORK-3c96a7ae05ba257d"
+          },
+          "location": {
+            "file": "SUBMISSION-a69147c7ecaf85c3.json",
+            "sheet": "submission",
+            "row": 1
+          },
+          "notice": "当前案件的关联证据。"
+        },
+        "WORK-81ee71dce2de582c": {
+          "record": {
+            "id": "WORK-81ee71dce2de582c",
+            "kind": "work",
+            "version": 2
+          },
+          "fields": {
+            "completed_at": "2026-09-11T10:00:00Z",
+            "completed_qty": "100",
+            "evidence_ref": "IMPORTED_FILE_NOT_ATTESTED",
+            "operation_id": "V4-E2E-OP-2",
+            "request_object_id": "REQ-62ac7bab8ac39ff5",
+            "sho_id": "V4-E2E-SHO-2",
+            "sku": "V4-E2E-SKU-2",
+            "status": "DONE"
+          },
+          "location": {
+            "file": "wms_operations.csv",
+            "row": 4,
+            "sha256": "ac87506d5da3e9590a4cb7a3b0d4e663f3ca3cddcc4f0848e999b9b3dd8207d1",
+            "sheet": "wms_operations",
+            "source_record_id": "V4-E2E-OP-2",
+            "source_type": "wms_operations"
+          },
+          "notice": "当前案件的关联证据。"
+        }
+      }
+    },
+    "supervisor": {
+      "id": "CASE-OBJ-96343977a1ad321d",
+      "version_id": "CASE-68861d1f52caade7",
+      "version": 6,
+      "kind": "case",
+      "customer_name": "北栖户外",
+      "warehouse_id": "WH-LA01",
+      "ids": {
+        "case_id": "CASE-OBJ-96343977a1ad321d",
+        "coverage_finding_id": null,
+        "request_id": "REQ-62ac7bab8ac39ff5",
+        "work_version_id": "WORK-81ee71dce2de582c",
+        "operation_id": "V4-E2E-OP-2",
+        "sho_id": "V4-E2E-SHO-2",
+        "sku": "V4-E2E-SKU-2",
+        "charge_id": "V4-E2E-FEE-2",
+        "charge_object_id": "IMPORTED-OBJ-c17564600ef44a9e",
+        "service_request_id": "REQ-62ac7bab8ac39ff5"
+      },
+      "status": "CLOSED",
+      "status_label": "规定子问题已关闭",
+      "owner_role": "NONE",
+      "owner_label": "当前无需处理",
+      "owner_id": null,
+      "updated_at": "2026-11-22T03:40:52.597136+00:00",
+      "business_issue": "费用与当前稽核输入一致",
+      "business_branch": "CLEAN",
+      "done": true,
+      "amount": {
+        "original": "20.00",
+        "currency": "USD",
+        "reported_correction": null
+      },
+      "submitted_evidence": {
+        "id": "SUBMISSION-a69147c7ecaf85c3",
+        "fields": {
+          "completed_qty": "100",
+          "document_ref": "V4-RECEIPT-100",
+          "operation_id": "V4-E2E-OP-2",
+          "sho_id": "V4-E2E-SHO-2",
+          "sku": "V4-E2E-SKU-2",
+          "work_id": "WORK-3c96a7ae05ba257d"
+        },
+        "submitted_by": "warehouse",
+        "submitted_at": "2026-11-22T03:40:39.945983+00:00"
+      },
+      "current_input_id": "INPUT-671cd18bd46cfd0d",
+      "current_run_id": "RUN-d7f11f8fb296fdbe",
+      "field_changes": [
+        {
+          "field": "completed_qty",
+          "title": "完成数量",
+          "original": null,
+          "current": "100",
+          "changed": true,
+          "comparison": "CHANGED",
+          "original_input_id": "INPUT-60ae3b5ecb82fe0c",
+          "current_input_id": "INPUT-671cd18bd46cfd0d",
+          "original_source": {
+            "file": "wms_operations.csv",
+            "object_version_id": "WORK-3c96a7ae05ba257d",
+            "row": 4,
+            "sha256": "ac87506d5da3e9590a4cb7a3b0d4e663f3ca3cddcc4f0848e999b9b3dd8207d1",
+            "sheet": "wms_operations",
+            "source_record_id": "V4-E2E-OP-2",
+            "source_type": "wms_operations"
+          },
+          "current_source": {
+            "file": "SUBMISSION-a69147c7ecaf85c3.json",
+            "object_version_id": "SUBMISSION-a69147c7ecaf85c3",
+            "row": 1,
+            "sha256": "93e46e5afdf560ad7237ceb5583d97c63b808d1adecd7e0148ef7cbd34abe756",
+            "sheet": "structured_receipt",
+            "submission_id": "SUBMISSION-a69147c7ecaf85c3"
+          },
+          "source_version": "SUBMISSION-a69147c7ecaf85c3",
+          "status": "当前输入；规则运行已保存",
+          "accepted": {
+            "value": "100",
+            "submission_id": "SUBMISSION-a69147c7ecaf85c3",
+            "decision_id": "EVIDENCE_DECISION-6a0260b4684b0f81",
+            "submitted_at": "2026-11-22T03:40:39.945983+00:00",
+            "accepted_at": "2026-11-22T03:40:43.329942+00:00",
+            "actor": "warehouse",
+            "decided_by": "finance",
+            "status": "ACCEPT",
+            "scope": "模拟调查接纳，不是收费授权"
+          },
+          "candidates": [],
+          "candidate_selection": "EXPLICIT_ACTIVE_SUBMISSION_POINTERS",
+          "current_missing": false
+        },
+        {
+          "field": "fee_qty",
+          "title": "收费数量",
+          "original": "100",
+          "current": "100",
+          "changed": false,
+          "comparison": "SAME",
+          "original_input_id": "INPUT-60ae3b5ecb82fe0c",
+          "current_input_id": "INPUT-671cd18bd46cfd0d",
+          "original_source": {
+            "file": "fee_charges.csv",
+            "object_version_id": "IMPORTED-72452c43053ae8be",
+            "row": 4,
+            "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9",
+            "sheet": "fee_charges",
+            "source_record_id": "V4-E2E-FEE-2",
+            "source_type": "fee_charges"
+          },
+          "current_source": {
+            "file": "fee_charges.csv",
+            "object_version_id": "IMPORTED-72452c43053ae8be",
+            "row": 4,
+            "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9",
+            "sheet": "fee_charges",
+            "source_record_id": "V4-E2E-FEE-2",
+            "source_type": "fee_charges"
+          },
+          "source_version": "IMPORTED-72452c43053ae8be",
+          "status": "当前输入；规则运行已保存",
+          "accepted": null,
+          "candidates": [],
+          "candidate_selection": "EXPLICIT_ACTIVE_SUBMISSION_POINTERS",
+          "current_missing": false
+        },
+        {
+          "field": "operation_id",
+          "title": "作业编号",
+          "original": "V4-E2E-OP-2",
+          "current": "V4-E2E-OP-2",
+          "changed": false,
+          "comparison": "SAME",
+          "original_input_id": "INPUT-60ae3b5ecb82fe0c",
+          "current_input_id": "INPUT-671cd18bd46cfd0d",
+          "original_source": {
+            "file": "wms_operations.csv",
+            "object_version_id": "WORK-3c96a7ae05ba257d",
+            "row": 4,
+            "sha256": "ac87506d5da3e9590a4cb7a3b0d4e663f3ca3cddcc4f0848e999b9b3dd8207d1",
+            "sheet": "wms_operations",
+            "source_record_id": "V4-E2E-OP-2",
+            "source_type": "wms_operations"
+          },
+          "current_source": {
+            "file": "wms_operations.csv",
+            "object_version_id": "WORK-81ee71dce2de582c",
+            "row": 4,
+            "sha256": "ac87506d5da3e9590a4cb7a3b0d4e663f3ca3cddcc4f0848e999b9b3dd8207d1",
+            "sheet": "wms_operations",
+            "source_record_id": "V4-E2E-OP-2",
+            "source_type": "wms_operations"
+          },
+          "source_version": "WORK-81ee71dce2de582c",
+          "status": "当前输入；规则运行已保存",
+          "accepted": null,
+          "candidates": [],
+          "candidate_selection": "EXPLICIT_ACTIVE_SUBMISSION_POINTERS",
+          "current_missing": false
+        },
+        {
+          "field": "unit_price",
+          "title": "收费单价",
+          "original": "0.20",
+          "current": "0.20",
+          "changed": false,
+          "comparison": "SAME",
+          "original_input_id": "INPUT-60ae3b5ecb82fe0c",
+          "current_input_id": "INPUT-671cd18bd46cfd0d",
+          "original_source": {
+            "file": "fee_charges.csv",
+            "object_version_id": "IMPORTED-72452c43053ae8be",
+            "row": 4,
+            "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9",
+            "sheet": "fee_charges",
+            "source_record_id": "V4-E2E-FEE-2",
+            "source_type": "fee_charges"
+          },
+          "current_source": {
+            "file": "fee_charges.csv",
+            "object_version_id": "IMPORTED-72452c43053ae8be",
+            "row": 4,
+            "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9",
+            "sheet": "fee_charges",
+            "source_record_id": "V4-E2E-FEE-2",
+            "source_type": "fee_charges"
+          },
+          "source_version": "IMPORTED-72452c43053ae8be",
+          "status": "当前输入；规则运行已保存",
+          "accepted": null,
+          "candidates": [],
+          "candidate_selection": "EXPLICIT_ACTIVE_SUBMISSION_POINTERS",
+          "current_missing": false
+        },
+        {
+          "field": "amount_ex_tax",
+          "title": "原费用金额",
+          "original": "20.00",
+          "current": "20.00",
+          "changed": false,
+          "comparison": "SAME",
+          "original_input_id": "INPUT-60ae3b5ecb82fe0c",
+          "current_input_id": "INPUT-671cd18bd46cfd0d",
+          "original_source": {
+            "file": "fee_charges.csv",
+            "object_version_id": "IMPORTED-72452c43053ae8be",
+            "row": 4,
+            "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9",
+            "sheet": "fee_charges",
+            "source_record_id": "V4-E2E-FEE-2",
+            "source_type": "fee_charges"
+          },
+          "current_source": {
+            "file": "fee_charges.csv",
+            "object_version_id": "IMPORTED-72452c43053ae8be",
+            "row": 4,
+            "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9",
+            "sheet": "fee_charges",
+            "source_record_id": "V4-E2E-FEE-2",
+            "source_type": "fee_charges"
+          },
+          "source_version": "IMPORTED-72452c43053ae8be",
+          "status": "当前输入；规则运行已保存",
+          "accepted": null,
+          "candidates": [],
+          "candidate_selection": "EXPLICIT_ACTIVE_SUBMISSION_POINTERS",
+          "current_missing": false
+        }
+      ],
+      "input_versions": [
+        {
+          "input_id": "INPUT-60ae3b5ecb82fe0c",
+          "run_id": "RUN-93f279826043b7db",
+          "created_at": "2026-11-22T03:40:30.651327+00:00",
+          "actor": "finance",
+          "role": "FINANCE",
+          "completed_qty": null,
+          "fee_qty": "100",
+          "operation_id": "V4-E2E-OP-2",
+          "source_version": "WORK-3c96a7ae05ba257d",
+          "state": "历史输入，保留",
+          "adoption": "已进入明确的稽核输入，真实性仍为合成声明",
+          "unit_price": "0.20",
+          "amount_ex_tax": "20.00"
+        },
+        {
+          "input_id": "INPUT-671cd18bd46cfd0d",
+          "run_id": "RUN-d7f11f8fb296fdbe",
+          "created_at": "2026-11-22T03:40:43.335127+00:00",
+          "actor": "finance",
+          "role": "FINANCE",
+          "completed_qty": "100",
+          "fee_qty": "100",
+          "operation_id": "V4-E2E-OP-2",
+          "source_version": "SUBMISSION-a69147c7ecaf85c3",
+          "state": "当前采用并已运行",
+          "adoption": "已进入明确的稽核输入，真实性仍为合成声明",
+          "unit_price": "0.20",
+          "amount_ex_tax": "20.00"
+        }
+      ],
+      "candidate_materials": [
+        {
+          "id": "SUBMISSION-30f3713977224115",
+          "kind": "submission",
+          "at": "2026-11-22T03:40:35.383208+00:00",
+          "actor": "warehouse",
+          "qty": null,
+          "document": "V4-UNFINISHED",
+          "adoption": "RETURN",
+          "reason": "凭证缺少完工数量，请补齐"
+        },
+        {
+          "id": "SUBMISSION-a69147c7ecaf85c3",
+          "kind": "submission",
+          "at": "2026-11-22T03:40:39.945983+00:00",
+          "actor": "warehouse",
+          "qty": "100",
+          "document": "V4-RECEIPT-100",
+          "adoption": "ACCEPT",
+          "reason": "完工数量与仓库凭证相符"
+        }
+      ],
+      "findings": [],
+      "evidence": [
+        {
+          "file": "fee_charges.csv",
+          "sheet": "fee_charges",
+          "row": 4,
+          "source_record_id": "V4-E2E-FEE-2",
+          "object_version_id": "IMPORTED-72452c43053ae8be",
+          "field": "charge_id",
+          "value": "V4-E2E-FEE-2",
+          "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9"
+        },
+        {
+          "file": "service_orders.csv",
+          "sheet": "service_orders",
+          "row": 4,
+          "source_record_id": "V4-E2E-SHO-2",
+          "object_version_id": "REQUEST-8eb6d0d61cf15f8b",
+          "field": "sho_id",
+          "value": "V4-E2E-SHO-2",
+          "sha256": "336f86de7c7aa2176fd181fbe898d130926cfd75a514ae26b98b0eeb7425e59d"
+        },
+        {
+          "file": "service_order_lines.csv",
+          "sheet": "service_order_lines",
+          "row": 4,
+          "source_record_id": "V4-E2E-L-2",
+          "object_version_id": "LINE-48454a40df8c9de5",
+          "field": "fee_qty",
+          "value": "100",
+          "sha256": "0bbd6003187bfe8c44129b6a1f9b0f9e55c3a63df979a6539637ce46c285247e"
+        },
+        {
+          "file": "SUBMISSION-a69147c7ecaf85c3.json",
+          "sheet": "structured_receipt",
+          "row": 1,
+          "source_record_id": "V4-E2E-OP-2",
+          "object_version_id": "SUBMISSION-a69147c7ecaf85c3",
+          "field": "completed_qty",
+          "value": "100",
+          "sha256": "93e46e5afdf560ad7237ceb5583d97c63b808d1adecd7e0148ef7cbd34abe756"
+        },
+        {
+          "file": "fee_charges.csv",
+          "sheet": "fee_charges",
+          "row": 4,
+          "source_record_id": "V4-E2E-FEE-2",
+          "object_version_id": "IMPORTED-72452c43053ae8be",
+          "field": "fee_qty",
+          "value": "100",
+          "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9"
+        },
+        {
+          "file": "fee_charges.csv",
+          "sheet": "fee_charges",
+          "row": 4,
+          "source_record_id": "V4-E2E-FEE-2",
+          "object_version_id": "IMPORTED-72452c43053ae8be",
+          "field": "unit_price",
+          "value": "0.20",
+          "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9"
+        },
+        {
+          "file": "fee_charges.csv",
+          "sheet": "fee_charges",
+          "row": 4,
+          "source_record_id": "V4-E2E-FEE-2",
+          "object_version_id": "IMPORTED-72452c43053ae8be",
+          "field": "amount_ex_tax",
+          "value": "20.00",
+          "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9"
+        },
+        {
+          "file": "QUOTE-434a162b29f2569f.json",
+          "sheet": "quote",
+          "row": 1,
+          "source_record_id": "QUOTE-OBJ-24bb90bfeaf9ab3a",
+          "object_version_id": "QUOTE-434a162b29f2569f",
+          "field": "unit_price",
+          "value": "0.20",
+          "sha256": "4fec9ff71957f13f11deff86a266ee788f2ff44e4d6dffb87e234c7254f69613"
+        }
+      ],
+      "related_objects": [
+        {
+          "id": "SUBMISSION-a69147c7ecaf85c3",
+          "object_id": "SUBMISSION-OBJ-95532496308edf81",
+          "kind": "submission",
+          "version": 1,
+          "relation": "明确版本引用",
+          "actor": "warehouse",
+          "role": "WAREHOUSE"
+        },
+        {
+          "id": "IMPORTED-72452c43053ae8be",
+          "object_id": "IMPORTED-OBJ-c17564600ef44a9e",
+          "kind": "imported",
+          "version": 1,
+          "relation": "明确版本引用",
+          "actor": "finance",
+          "role": "FINANCE"
+        },
+        {
+          "id": "WORK-81ee71dce2de582c",
+          "object_id": "WORK-OBJ-5995507f549a8009",
+          "kind": "work",
+          "version": 2,
+          "relation": "明确版本引用",
+          "actor": "finance",
+          "role": "FINANCE"
+        }
+      ],
+      "sources": {
+        "SUBMISSION-a69147c7ecaf85c3": {
+          "record": {
+            "id": "SUBMISSION-a69147c7ecaf85c3",
+            "kind": "submission",
+            "version": 1
+          },
+          "fields": {
+            "completed_qty": "100",
+            "document_ref": "V4-RECEIPT-100",
+            "operation_id": "V4-E2E-OP-2",
+            "sho_id": "V4-E2E-SHO-2",
+            "sku": "V4-E2E-SKU-2",
+            "work_id": "WORK-3c96a7ae05ba257d"
+          },
+          "location": {
+            "file": "SUBMISSION-a69147c7ecaf85c3.json",
+            "sheet": "submission",
+            "row": 1
+          },
+          "notice": "当前案件的关联证据。"
+        },
+        "IMPORTED-72452c43053ae8be": {
+          "record": {
+            "id": "IMPORTED-72452c43053ae8be",
+            "kind": "imported",
+            "version": 1
+          },
+          "fields": {
+            "amount_ex_tax": "20.00",
+            "business_authorization": "NOT_VERIFIED",
+            "charge_date": "2026-09-11",
+            "charge_id": "V4-E2E-FEE-2",
+            "currency": "USD",
+            "fee_description": "合成贴标",
+            "fee_qty": "100",
+            "fee_type_code": "RELABELING",
+            "financial_approval": "NOT_GRANTED",
+            "import_batch_id": "IMPORT_BATCH-OBJ-905bc55ddd8d92ee",
+            "is_invoiced": false,
+            "note": "原始合成费用",
+            "operation_id": "V4-E2E-OP-2",
+            "organization_id": "ORG-01",
+            "origin": "IMPORTED",
+            "provenance": "EXTERNAL_IMPORTED_CONTEXT",
+            "quote_id": "QUOTE-434a162b29f2569f",
+            "request_id": "REQUEST-8eb6d0d61cf15f8b",
+            "request_object_id": "REQ-62ac7bab8ac39ff5",
+            "sho_id": "V4-E2E-SHO-2",
+            "sku": "V4-E2E-SKU-2",
+            "source_document": "fee_charges.csv",
+            "status": "IMPORTED_UNVERIFIED",
+            "unit": "PC",
+            "unit_price": "0.20",
+            "warehouse_id": "WH-LA01",
+            "work_id": "WORK-3c96a7ae05ba257d"
+          },
+          "location": {
+            "file": "fee_charges.csv",
+            "row": 4,
+            "sha256": "6204495ff7aa2b5516ad73a0c2c3f0ea631b7bbc033fa7b493523ebf1149e5c9",
+            "sheet": "fee_charges",
+            "source_record_id": "V4-E2E-FEE-2",
+            "source_type": "fee_charges"
+          },
+          "notice": "当前案件的关联证据。"
+        },
+        "WORK-81ee71dce2de582c": {
+          "record": {
+            "id": "WORK-81ee71dce2de582c",
+            "kind": "work",
+            "version": 2
+          },
+          "fields": {
+            "attested": false,
+            "business_authorization": "NOT_VERIFIED",
+            "completed_at": "2026-09-11T10:00:00Z",
+            "completed_qty": "100",
+            "evidence_ref": "IMPORTED_FILE_NOT_ATTESTED",
+            "fee_type_code": "RELABELING",
+            "import_batch_id": "IMPORT_BATCH-OBJ-905bc55ddd8d92ee",
+            "note": "合成独立预期100件",
+            "operation_id": "V4-E2E-OP-2",
+            "organization_id": "ORG-01",
+            "provenance": "EXTERNAL_IMPORTED_CONTEXT",
+            "quantity_validation": "SIMULATED_ACCEPTED",
+            "request_id": "REQUEST-8eb6d0d61cf15f8b",
+            "request_object_id": "REQ-62ac7bab8ac39ff5",
+            "sho_id": "V4-E2E-SHO-2",
+            "sku": "V4-E2E-SKU-2",
+            "status": "DONE",
+            "warehouse_id": "WH-LA01"
+          },
+          "location": {
+            "file": "wms_operations.csv",
+            "row": 4,
+            "sha256": "ac87506d5da3e9590a4cb7a3b0d4e663f3ca3cddcc4f0848e999b9b3dd8207d1",
+            "sheet": "wms_operations",
+            "source_record_id": "V4-E2E-OP-2",
+            "source_type": "wms_operations"
+          },
+          "notice": "当前案件的关联证据。"
+        }
+      }
+    }
+  },
+  "period": {
+    "id": "BILLING_PERIOD-94d75051372a05a9",
+    "object_id": "BILLING_PERIOD-OBJ-6c367379895346b8",
+    "version": 2,
+    "kind": "billing_period",
+    "customer_id": "C-acb0d9999ddafdc5",
+    "warehouse_id": "WH-LA01",
+    "data": {
+      "period_start": "2026-11-01",
+      "period_end": "2026-11-30",
+      "status": "PREPARED_INTERNAL_ONLY"
+    },
+    "preparation": {
+      "charge_count": 1,
+      "status": "READY_FOR_INTERNAL_REVIEW_PACK",
+      "prepared_effective": true,
+      "blocker_count": 0
+    }
+  },
+  "handoff": {
+    "id": "PACK-ae82c877a3c52e85",
+    "version": 1,
+    "source": "FEE-LG-1001",
+    "customer": "云帆商贸",
+    "warehouse": "WH-LA01",
+    "scope": {
+      "period_start": "2026-11-01",
+      "period_end": "2026-11-30"
+    },
+    "files": [
+      "README.txt",
+      "field_mapping.csv",
+      "handoff_records.csv",
+      "source_references.csv"
+    ],
+    "generated": "2026-11-20T07:54:37.278875+00:00",
+    "exported": "2026-11-20T07:54:37.360268+00:00",
+    "received": "2026-11-20T07:54:37.459754+00:00",
+    "receiptState": "REPORTED_RECEIVED"
+  }
+}

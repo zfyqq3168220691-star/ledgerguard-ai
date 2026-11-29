@@ -1,0 +1,123 @@
+{
+  "version": "7.1c-kb-v1",
+  "documents": [
+    {
+      "document_id": "lg-business",
+      "title": "业务链与产品边界",
+      "category": "BUSINESS",
+      "source_path": "business.md",
+      "version": "7.1b-v1",
+      "effective_date": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "status": "APPROVED",
+      "applicable_role": [
+        "FINANCE",
+        "WAREHOUSE",
+        "SUPERVISOR",
+        "ADMIN"
+      ],
+      "source_hash": "48c2c7f421f3148abeb5689198d6f4f064daacb26ff0abd98a9aae091dcd8ae8",
+      "approval_status": "IMPLEMENTER_CODE_REVIEWED_SYNTHETIC_HELP",
+      "allow_external": true,
+      "approval_basis": "Owner Stage7.1B synthetic knowledge authorization + code/document review, not business expert approval"
+    },
+    {
+      "document_id": "lg-fields",
+      "title": "字段字典与来源关系",
+      "category": "FIELDS",
+      "source_path": "fields.md",
+      "version": "7.1b-v1",
+      "effective_date": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "status": "APPROVED",
+      "applicable_role": [
+        "FINANCE",
+        "WAREHOUSE",
+        "SUPERVISOR",
+        "ADMIN"
+      ],
+      "source_hash": "16a0f8de3870949de6ec573a9c7edf92cf244288c6d4ea2ae92ae2980638e7bb",
+      "approval_status": "IMPLEMENTER_CODE_REVIEWED_SYNTHETIC_HELP",
+      "allow_external": true,
+      "approval_basis": "Owner Stage7.1B synthetic knowledge authorization + code/document review, not business expert approval"
+    },
+    {
+      "document_id": "lg-sop",
+      "title": "统一平台操作手册",
+      "category": "SOP",
+      "source_path": "sop.md",
+      "version": "7.1b-v2",
+      "effective_date": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "status": "APPROVED",
+      "applicable_role": [
+        "FINANCE",
+        "WAREHOUSE",
+        "SUPERVISOR",
+        "ADMIN"
+      ],
+      "source_hash": "edbad7c4cd644c6e3f1a063a8cfdcece469b7b1bdac6ad1537200e361cc5c780",
+      "approval_status": "IMPLEMENTER_CODE_REVIEWED_SYNTHETIC_HELP",
+      "allow_external": true,
+      "approval_basis": "Owner Stage7.1B synthetic knowledge authorization + code/document review, not business expert approval"
+    },
+    {
+      "document_id": "lg-exceptions",
+      "title": "异常处理和安全边界",
+      "category": "EXCEPTIONS",
+      "source_path": "exceptions.md",
+      "version": "7.1b-v2",
+      "effective_date": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "status": "APPROVED",
+      "applicable_role": [
+        "FINANCE",
+        "WAREHOUSE",
+        "SUPERVISOR",
+        "ADMIN"
+      ],
+      "source_hash": "5dcd9f6b347328c9b98dbc22e195aa85b282d1b7c3c18532c8ac7b6564d4241e",
+      "approval_status": "IMPLEMENTER_CODE_REVIEWED_SYNTHETIC_HELP",
+      "allow_external": true,
+      "approval_basis": "Owner Stage7.1B synthetic knowledge authorization + code/document review, not business expert approval"
+    },
+    {
+      "document_id": "lg-admin",
+      "title": "管理员知识索引维护",
+      "category": "ADMIN",
+      "source_path": "admin.md",
+      "version": "7.1b-v1",
+      "effective_date": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "status": "APPROVED",
+      "applicable_role": [
+        "ADMIN"
+      ],
+      "source_hash": "183a964d5e481fae2cc4338eaf2ea2fc009db3e3de06fbc4644d3e3050951dbd",
+      "approval_status": "IMPLEMENTER_CODE_REVIEWED_SYNTHETIC_HELP",
+      "allow_external": true,
+      "approval_basis": "Owner Stage7.1B synthetic knowledge authorization + code/document review, not business expert approval"
+    },
+    {
+      "document_id": "lg-rules",
+      "title": "八条确定性稽核规则",
+      "category": "RULES",
+      "source_path": "rules.md",
+      "version": "7.1b-v1",
+      "effective_date": "2026-11-02",
+      "updated_at": "2026-11-02",
+      "status": "APPROVED",
+      "applicable_role": [
+        "FINANCE",
+        "WAREHOUSE",
+        "SUPERVISOR",
+        "ADMIN"
+      ],
+      "source_hash": "6cd7560a9d5b30b5d8f4bd0198c8bfb55c13e87a81f9776e2a5cbd302b84c085",
+      "approval_status": "IMPLEMENTER_CODE_REVIEWED_SYNTHETIC_HELP",
+      "allow_external": true,
+      "approval_basis": "Owner Stage7.1B synthetic knowledge authorization + code/document review, not business expert approval"
+    }
+  ],
+  "business_expert_approval": "NOT_VERIFIED"
+}

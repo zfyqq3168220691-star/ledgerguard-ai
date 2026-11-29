@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LedgerGuard 仓储费用稽核与异常协同。核对报价、履约和账单，查证复杂订单，再由人工复核。">
+  <title>LedgerGuard · 仓储费用稽核</title>
+  <link rel="stylesheet" href="/product-v4/landing.css">
+  <link rel="stylesheet" href="/product-v5/landing.css">
+  <link rel="stylesheet" href="/product-v6/landing.css">
+  <script type="module" src="/product-v4/preview.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="/" aria-label="LedgerGuard 工作台"><span class="brand-mark" aria-hidden="true"></span>LedgerGuard</a>
+      <nav aria-label="首页导航"><a class="nav-example" href="#investigation" data-open-demo>调查工作台</a><a class="nav-example" href="#collaboration">异常协同</a><a class="button button-outline" href="/">登录试用</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="shell hero-copy">
+        <h1 id="page-title">仓储费用稽核<br>与异常协同</h1>
+        <p>对照合同报价、仓库作业和导入账单。<br class="wide-break">遇到报价变更或证据冲突，Agent 查证，财务复核。</p>
+        <a class="button button-primary" href="#investigation" data-open-demo>查看调查过程</a>
+      </div>
+
+      <div class="shell preview-stage">
+        <div class="preview-enter">
+          <iframe class="app-preview" src="/case-preview/?view=workflow" title="LedgerGuard 业务总览"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="investigation" id="investigation" data-scroll-preview aria-labelledby="investigation-title">
+      <div class="shell investigation-layout">
+        <header class="investigation-intro">
+          <h2 id="investigation-title" tabindex="-1">金额一致，<br>还要查什么？</h2>
+          <p>沿着 FEE-STUDY-18，看看一笔金额吻合的费用为什么仍需调查，以及规则、Agent 和主管各自做什么。</p>
+        </header>
+        <div class="demo-stage">
+          <div class="demo-window">
+            <div class="demo-toolbar"><span>调查工作台</span><span class="demo-label">案例演示</span></div>
+            <div class="demo-tabs" data-tabs role="tablist" aria-label="调查阶段">
+              <button type="button" role="tab" id="rules-tab" aria-selected="true" aria-controls="rules">规则初筛</button>
+              <button type="button" role="tab" id="agent-tab" aria-selected="false" aria-controls="agent">Agent 查证</button>
+              <button type="button" role="tab" id="review-tab" aria-selected="false" aria-controls="review">人工确认</button>
+            </div>
+            <div class="demo-screens">
+              <article id="rules" class="demo-screen" role="tabpanel" aria-labelledby="rules-tab" tabindex="0">
+                <div class="screen-heading">
+                  <div><h3>规则核对</h3><p>100 件 × 0.20 USD · 导入 20.00 USD</p></div>
+                  <button type="button" class="button button-primary" data-run="rules">运行初筛</button>
+                </div>
+                <ol class="check-list" aria-label="初筛检查项">
+                  <li><div><strong>复算净额</strong><small>绑定报价 V2</small></div><span class="check-status" data-result="金额一致" data-outcome="pass">待检查</span></li>
+                  <li><div><strong>核对完工数量</strong><small>OP-STUDY-18</small></div><span class="check-status" data-result="100 件一致" data-outcome="pass">待检查</span></li>
+                  <li><div><strong>核对报价版本</strong><small>存在日期范围重合的 V3 草稿</small></div><span class="check-status" data-result="适用性待核验" data-outcome="warn">待检查</span></li>
+                </ol>
+                <div class="run-footer">
+                  <p class="outcome" data-summary role="status">待运行</p>
+                  <button type="button" class="button button-outline" data-open-tab="agent-tab" hidden>进入 Agent 查证</button>
+                </div>
+              </article>
+              <article id="agent" class="demo-screen" role="tabpanel" aria-labelledby="agent-tab" tabindex="0" hidden>
+                <div class="screen-heading">
+                  <div><h3>证据调查</h3><p>目标：确认历史报价是否还有适用依据</p></div>
+                  <button type="button" class="button button-primary" data-run="agent">开始查证</button>
+                </div>
+                <div class="trace-layout">
+                  <ol class="trace-list" aria-label="查证步骤">
+                    <li><button type="button" data-source="source-quote" aria-pressed="true"><span>报价历史</span><small class="check-status" data-result="已核对版本" data-outcome="pass">待查询</small></button></li>
+                    <li><button type="button" data-source="source-work" aria-pressed="false"><span>履约日期</span><small class="check-status" data-result="日期吻合" data-outcome="pass">待查询</small></button></li>
+                    <li><button type="button" data-source="source-gap" aria-pressed="false"><span>适用授权</span><small class="check-status" data-result="缺少依据" data-outcome="warn">待查询</small></button></li>
+                  </ol>
+                  <div class="source-detail" aria-label="查证依据" aria-live="polite">
+                    <div id="source-quote" class="source-panel"><h4>报价 V2 / V3</h4><p>V2 是原绑定报价，状态为历史已启用。V3 单价为 0.30 USD/件，目前仍是草稿。</p></div>
+                    <div id="source-work" class="source-panel" hidden><h4>OP-STUDY-18</h4><p>100 件在 2026-09-18 完工，处于 V2 的日期范围内。原始凭证 SYN-STUDY-18。</p></div>
+                    <div id="source-gap" class="source-panel" hidden><h4>历史报价继续适用的授权</h4><p>当前案例未找到已经确认的授权记录。保留待核验，交主管确认。</p></div>
+                  </div>
+                </div>
+                <div class="run-footer">
+                  <p class="outcome" data-summary role="status">可逐项查看来源</p>
+                  <button type="button" class="button button-outline" data-open-tab="review-tab" hidden>进入人工确认</button>
+                </div>
+              </article>
+              <article id="review" class="demo-screen" role="tabpanel" aria-labelledby="review-tab" tabindex="0" hidden>
+                <div class="screen-heading"><div><h3>主管复核</h3><p>待核对历史报价的适用依据</p></div><span class="muted-tag">主管</span></div>
+                <form id="review-form">
+                  <fieldset>
+                    <legend>复核结论</legend>
+                    <label class="decision-option"><input type="radio" name="decision" value="pending" checked><span><strong>保留待核验</strong><small>继续补查历史报价的授权材料</small></span></label>
+                    <label class="decision-option"><input type="radio" name="decision" value="confirm"><span><strong>确认原报价适用</strong><small>需要可核验的授权依据</small></span></label>
+                  </fieldset>
+                  <label for="opinion" class="opinion-label">复核意见 <span>必填</span></label>
+                  <textarea id="opinion" name="opinion" rows="3" maxlength="500" required placeholder="填写判断依据、待补材料或下一步。"></textarea>
+                  <div class="run-footer"><p class="outcome" role="status"></p><button type="submit" class="button button-primary">保存意见</button></div>
+                  <article class="saved-opinion" aria-label="已保存的复核意见" hidden>
+                    <h4 data-saved-decision></h4>
+                    <p data-saved-opinion></p>
+                  </article>
+                </form>
+              </article>
+            </div>
+            <div class="demo-login"><a class="button button-primary" href="/">登录试用</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="collaboration" id="collaboration" aria-labelledby="collaboration-title">
+      <div class="shell collaboration-layout">
+        <header class="investigation-intro">
+          <h2 id="collaboration-title">异常协同</h2>
+          <p>完工凭证被退回后，仓库怎么补交，财务用哪一版重新稽核，主管依据什么结案。</p>
+        </header>
+        <div class="collaboration-embed">
+          <iframe class="app-preview collaboration-frame" src="/case-preview/?view=collaboration" loading="lazy" title="LedgerGuard 异常协同回放"></iframe>
+          <div class="demo-login"><a class="button button-primary" href="/">登录试用</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

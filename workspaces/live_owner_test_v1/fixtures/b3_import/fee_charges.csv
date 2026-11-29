@@ -1,0 +1,4 @@
+organization_id,warehouse_id,charge_id,sho_id,operation_id,sku,fee_description,fee_type_code,fee_qty,unit,unit_price,amount_ex_tax,currency,charge_date,is_invoiced,note
+ORG-01,WH-LA01,B3-DEMO-FEE-0,B3-DEMO-SHO-0,B3-DEMO-OP-0,B3-DEMO-SKU-0,合成贴标,RELABELING,100,PC,0.20,20.00,USD,2026-09-11,false,原始合成费用
+ORG-01,WH-LA01,B3-DEMO-FEE-1,B3-DEMO-SHO-1,B3-DEMO-OP-1,B3-DEMO-SKU-1,合成贴标,RELABELING,100,PC,0.20,21.00,USD,2026-09-11,false,原始合成费用
+ORG-01,WH-LA01,B3-DEMO-FEE-2,B3-DEMO-SHO-2,B3-DEMO-OP-2,B3-DEMO-SKU-2,合成贴标,RELABELING,100,PC,0.20,20.00,USD,2026-09-11,false,原始合成费用

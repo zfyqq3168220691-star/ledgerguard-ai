@@ -1,0 +1,26 @@
+{
+  "version": "phase4.1a-oracle-v1",
+  "authorization": "PROTOTYPE_ONLY_NOT_REAL_BUSINESS_APPROVAL",
+  "generated_100_at_020": {
+    "amount": "20.00",
+    "result": "NO_ISSUE_FOUND",
+    "source": "GENERATED"
+  },
+  "missing_qty_billing": "INSUFFICIENT_BILLING_EVIDENCE",
+  "imported_fee_0005": {
+    "amount": "20.00",
+    "qty": "100",
+    "result": "INSUFFICIENT_EVIDENCE",
+    "code": "R_MISSING_EVIDENCE",
+    "source": "IMPORTED"
+  },
+  "supplement100": "NO_ISSUE_FOUND",
+  "supplement90": {
+    "result": "MISMATCH",
+    "code": "R_QTY"
+  },
+  "inactive_rate": "BLOCKED",
+  "complex_policy": "UNSUPPORTED_POLICY",
+  "closure_financial_approval": "NOT_GRANTED",
+  "R03_R04": "NOT_SUPPORTED"
+}

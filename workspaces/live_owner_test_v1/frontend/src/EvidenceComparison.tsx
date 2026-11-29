@@ -1,0 +1,7 @@
+type R=Record<string,any>
+const value=(v:any)=>v===null||v===undefined?'未形成（未提供）':String(v)
+const status:Record<string,string>={PENDING:'待接纳候选',RETURN:'已退回，不采用',AMBIGUOUS_DECISION:'接纳关系待核实'}
+export default function EvidenceComparison({rows,onSource}:{rows:R[],onSource:(id:string)=>void}){
+ if(!rows.length)return <p>本发现没有独立费用输入；请核对下方覆盖字段和候选关系。</p>
+ return <><p>当前采用值来自明确的当前输入版本；最新提交不代表已接纳。接纳仅限模拟调查，不代表收费授权。</p><div className="table-scroll"><table aria-label="案件字段版本对照"><thead><tr><th>字段与变化</th><th>原始值</th><th>当前采用值</th><th>已接纳来源值</th><th>本输入的候选/退回值</th><th>来源与输入版本</th></tr></thead><tbody>{rows.map(x=><tr key={x.field} data-testid={'evidence-field-'+x.field}><td>{x.title} · {x.changed?'已变化':'一致'}</td><td>{value(x.original)}</td><td>{value(x.current)}<small>{x.status}</small></td><td>{x.accepted?<>{value(x.accepted.value)} · 已接纳<small>提交 {x.accepted.submitted_at} / {x.accepted.actor}</small><small>接纳 {x.accepted.accepted_at} / {x.accepted.decided_by}</small><code>{x.accepted.decision_id}</code></>:<span>无独立接纳关系，见当前输入来源</span>}</td><td>{x.candidates?.length?x.candidates.map((a:R)=><div key={a.submission_id}>{value(a.value)} · {status[a.status]||'待核实'}<small>{a.submitted_at} / {a.actor}</small><small>{a.reason}</small><code>{a.submission_id}</code></div>):'无待处理候选'}</td><td><small>原输入 {x.original_input_id}</small><small>当前输入 {x.current_input_id}</small><code>{x.source_version}</code><button className="link" onClick={()=>onSource(x.source_version)}>查看当前字段来源</button></td></tr>)}</tbody></table></div></>
+}

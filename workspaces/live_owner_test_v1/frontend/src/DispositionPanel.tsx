@@ -1,0 +1,14 @@
+type R=Record<string,any>
+const names:R={PROPOSED:'待主管决定',APPROVED:'已批准处理建议，尚未完成',RETURNED:'已退回',DEFERRED:'暂缓或已转交，仍未解决',REPORTED:'已登记外部材料，待核验',VERIFIED:'已核验，待主管结案',VERIFICATION_FAILED:'核验仍有问题',CLOSED:'规定异常已处理结案',EXTERNAL_CORRECTION:'等待外部更正',DISMISS:'人工驳回异常',HOLD:'证据不足暂缓',TRANSFER:'转交授权负责人',VERIFIED_NO_RULE_ISSUE:'更正记录规则未发现异常',UNRESOLVED:'仍有规则问题',HUMAN_DISMISSAL_REVIEWED:'已核对人工驳回依据'}
+export default function DispositionPanel({view,onAction,onRecord,actionNames}:{view:R,onAction:(a:string)=>void,onRecord:(id:string)=>void,actionNames:R}){
+ const d=view.disposition,p=d?.current,records=d?.records||[],corr=records.find((x:R)=>x.id===p?.data.correction_id),ver=records.find((x:R)=>x.id===p?.data.verification_id)
+ return <section className="disposition-panel" aria-label="异常处理闭环"><h3>确认异常后，如何处理？</h3><p>处理建议 → 主管决定 → 执行材料 → 核验 → 按类型结案。原收费和原规则发现始终保留。</p>
+ {!p&&<p>先保存当前运行的人工复核意见，再提出处理建议。缺少业务依据可以暂缓或转交；不能为结案修改原金额。</p>}
+ {p&&<><dl><div><dt>处理类型</dt><dd>{names[p.data.treatment]}</dd></div><div><dt>当前进度</dt><dd>{names[p.data.status]||p.data.status}</dd></div><div><dt>提出依据</dt><dd>{p.data.basis}</dd></div><div><dt>下一责任人（暂缓/转交记录）</dt><dd>{p.data.next_owner}；实际交接仍需人工确认</dd></div></dl><p>本次绑定 <button className="link" onClick={()=>onRecord(p.data.input_id)}>原输入版本</button><button className="link" onClick={()=>onRecord(p.data.run_id)}>原规则运行</button></p></>}
+ {d?.stale&&<p className="error">处理依据已变化，旧处理不能用于当前结案。请人工核验，当前原型不自动迁移处理链。</p>}
+ <div className="section-actions">{(d?.actions||[]).map((a:string)=><button key={a} onClick={()=>onAction(a)}>{actionNames[a]}</button>)}</div>
+ {corr&&<div className="table-scroll"><table aria-label="原费用与外部更正对照"><thead><tr><th>记录</th><th>数量</th><th>单价 USD</th><th>金额 USD</th><th>证据状态</th></tr></thead><tbody><tr><td>原费用</td><td>{view.workflow.fee_qty}</td><td>{view.input.data.snapshot.data.fee_charges[0].unit_price}</td><td>{view.workflow.amount_ex_tax}</td><td>原记录保留</td></tr><tr><td><button className="link" onClick={()=>onRecord(corr.id)}>{corr.data.external_charge_id}</button></td><td>{corr.data.fee_qty}</td><td>{corr.data.unit_price}</td><td>{corr.data.amount_ex_tax}</td><td>外部报告的更正；现实真实性未验证</td></tr></tbody></table></div>}
+ {ver&&<p>处理核验：<strong>{names[ver.data.result]}</strong><button className="link" onClick={()=>onRecord(ver.data.run_id)}>查看本次核验运行</button><button className="link" onClick={()=>onRecord(ver.data.input_id)}>查看本次核验输入</button></p>}
+ <p>工单结案仅表示规定异常按合成流程处理；不代表收费授权、开票或真实外部系统已经被修改。</p>
+ <details><summary>处理建议、决定、材料及核验历史（{records.length}）</summary>{records.map((r:R)=><p key={r.id}><button className="link" onClick={()=>onRecord(r.id)}>{r.kind} · V{r.version}</button> {names[r.data.status]||r.data.decision||names[r.data.result]||r.data.external_charge_id} · {r.created_by} · {r.created_at}<br/>原因：{r.reason}</p>)}</details></section>
+}

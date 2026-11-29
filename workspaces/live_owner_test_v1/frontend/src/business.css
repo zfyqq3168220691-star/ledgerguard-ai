@@ -1,0 +1,44 @@
+.business-login{display:grid;place-items:center;min-height:100dvh;padding:24px;background:var(--lg-bg,#f1f5f8);color:var(--lg-text,#20323e)}
+.business-login section{width:min(100%,430px);padding:clamp(22px,5vw,42px);border:1px solid var(--lg-border,#a8bdc9);border-radius:12px;background:var(--lg-panel,#fff);box-shadow:0 12px 38px #20323e12}
+.business-login h1{margin:20px 0 22px;font-size:26px;letter-spacing:0}
+.business-login form{display:grid;gap:16px}
+.business-login input{width:100%;margin-top:5px}
+.business-login button{margin:0}
+.login-brand{font-size:20px;font-weight:700}
+.business-nav-group{padding:10px 0}
+.business-nav-group>span{display:block;padding:8px 14px;color:#c2d3dc;font-size:12px;font-weight:700}
+.business-nav-group button{display:block;width:100%;margin:0}
+.business-shell .content>header{padding-bottom:14px;margin-bottom:20px;border-bottom:1px solid #b6c9d4}
+.business-shell .workbench-detail{margin-top:12px;border-radius:8px}
+.business-shell .workbench-detail [tabindex="-1"]:focus{outline:none}
+.business-shell .workbench-heading h2{font-size:20px;margin:0}
+.business-shell .workbench-cards{margin-top:16px}
+.business-shell .workbench-cards button{border-width:1px;border-radius:8px;padding:14px}
+.case-workbench .workbench-next-step{display:block;margin-top:5px;text-decoration:underline;text-underline-offset:3px}
+.case-workbench .workbench-next-error{color:#b74738}
+.business-case-summary .next-actions{border-width:1px;border-radius:8px;height:fit-content}
+.business-case-summary .next-actions button{display:block;margin:8px 0}
+.case-current-findings section{border-top:1px solid #b6c9d4;padding:12px 0}
+.case-current-findings p{margin:4px 0}
+.import-intake{padding:18px 20px;border:1px solid #a8bdc9;border-radius:8px;margin-bottom:24px}
+.import-intake .import-fields{border:0;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.import-intake .import-fields label{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+.import-intake .import-fields :is(input,select,textarea){width:100%;min-width:0;margin:0}
+.handoff .handoff-fields{border:0;padding:0;margin:0}
+.handoff .handoff-fields label{display:block}
+.handoff-check-feedback:empty{display:none}
+.import-file-list li{display:flex;align-items:center;gap:12px}
+.import-mapping{padding:12px 16px;border:1px solid var(--lg-border,#c4d2da);border-radius:6px;margin-block:12px}
+.import-mapping h3,.import-mapping p{margin:0 0 8px}
+.import-mapping details{padding:8px 0}
+.import-mapping .import-recognized{border-bottom:0;padding-bottom:0}
+.import-recognized .import-sheet{margin-left:16px}
+.import-sheet p{overflow-wrap:anywhere;margin:6px 0}
+.import-sheet label{max-width:520px}
+.import-validation-result{scroll-margin-top:16px}
+.import-validation-errors table td,.import-validation-errors table th{padding:6px 10px}
+.import-validation-errors table td{line-height:1.4}
+.import-validation-errors .pagination{margin:10px 0}
+[data-testid="list-import_batch"] td,[data-testid="list-import_batch"] th{padding:7px 10px}
+.import-intake [role="group"] button[aria-pressed="false"]{background:none;color:var(--lg-text,#20323e);border:1px solid var(--lg-border,#8798a4)}
+@media(max-width:600px){.business-login{padding:16px}.business-shell .case-workbench table{min-width:600px}}

@@ -1,0 +1,12 @@
+{
+  "amount_error": {
+    "original": "21.00",
+    "formula": "100 * 0.20 = 20.00",
+    "rule": "R_AMOUNT"
+  },
+  "import_rows": 9,
+  "imported_charges": 2,
+  "fresh_upload_rows": 9,
+  "bad_upload_fee_rows_accepted": 0,
+  "attachment": "REFERENCE_ONLY_NOT_AUTHORIZATION"
+}

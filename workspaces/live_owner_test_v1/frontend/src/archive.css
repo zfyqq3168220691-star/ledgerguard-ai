@@ -1,0 +1,78 @@
+.business-shell .lg-archive-page{
+ --archive-text:var(--lg-text,#203542);
+ --archive-muted:var(--lg-muted,#536a79);
+ --archive-border:var(--lg-border,#d3dfe5);
+ --archive-panel:var(--lg-panel,#fff);
+ --archive-link:#135f84;
+ --archive-tint:color-mix(in srgb,var(--archive-panel),var(--archive-text) 5%);
+ color:var(--archive-text);
+}
+[data-theme="linear"] .business-shell .lg-archive-page{--archive-link:#9dd5f7}
+.lg-archive-page .lg-archive-list,.lg-archive-page .lg-archive-header{
+ background:var(--archive-panel);
+ border:1px solid var(--archive-border);
+ border-radius:7px;
+}
+.lg-archive-page .lg-archive-list{margin-top:14px;overflow:hidden}
+.lg-archive-page .lg-archive-section-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding:14px 18px;
+}
+.lg-archive-page :is(.lg-archive-section-heading h2,.lg-archive-section-heading h3){margin:0;font-size:1.05rem}
+.lg-archive-page .lg-archive-section-heading small,.lg-archive-page .lg-archive-muted{color:var(--archive-muted)}
+.lg-archive-page .lg-archive-list table{margin:0;border-collapse:collapse}
+.lg-archive-page .lg-archive-list thead th{background:var(--archive-tint)}
+.lg-archive-page .lg-archive-list :is(td,th){padding:11px 16px;vertical-align:top}
+.lg-archive-page .lg-archive-list td small{display:block;margin-top:3px;color:var(--archive-muted)}
+.lg-archive-page .lg-archive-list td:first-child{overflow-wrap:anywhere}
+.lg-archive-page .lg-archive-empty{margin:0;padding:0 18px 16px;color:var(--archive-muted)}
+.lg-archive-page button.lg-archive-link{
+ background:transparent;color:var(--archive-link);border:0;
+ padding:0;margin:0 6px 0 0;font-weight:650;text-align:left;
+}
+.lg-archive-page button.lg-archive-link:hover{text-decoration:underline}
+.lg-archive-page .lg-archive-status{
+ display:inline-block;width:max-content;max-width:100%;
+ border-radius:4px;padding:2px 7px;font-size:.78rem;font-weight:650;
+ background:var(--archive-tint);color:var(--archive-muted);
+}
+.lg-archive-page .lg-archive-status.good{background:#e5f2ec;color:#245a45}
+.lg-archive-page .lg-archive-status.pending{background:#fbf0d5;color:#754c13}
+.lg-archive-page .lg-archive-breadcrumb{margin-bottom:12px;color:var(--archive-muted)}
+.lg-archive-page .lg-archive-header{padding:18px 20px 15px}
+.lg-archive-page .lg-archive-title,.lg-archive-page .lg-archive-title>div{
+ display:flex;align-items:center;flex-wrap:wrap;gap:9px;
+}
+.lg-archive-page .lg-archive-title{justify-content:space-between}
+.lg-archive-page .lg-archive-title h2{font-size:1.5rem;margin:0;overflow-wrap:anywhere}
+.lg-archive-page .lg-archive-title small{color:var(--archive-muted)}
+.lg-archive-page .lg-archive-title .lg-archive-actions button{margin:0}
+.lg-archive-page .lg-archive-facts{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:12px;
+ border-top:1px solid var(--archive-border);margin:14px 0 0;padding:12px 0 0;
+}
+.lg-archive-page .lg-archive-facts>div{border:0;padding:0;min-width:0;overflow-wrap:anywhere}
+.lg-archive-page .lg-archive-facts :is(dt,small){color:var(--archive-muted);font-size:.8rem}
+.lg-archive-page .lg-archive-facts dd{margin:3px 0 0;font-weight:650}
+.lg-archive-page .lg-archive-facts-inset{margin:0 18px 14px;padding-top:10px}
+.lg-archive-page .lg-archive-summary-note{margin:0 18px 14px;color:var(--archive-muted)}
+.business-shell article.lg-archive-detail{
+ background:none;border:0;box-shadow:none;margin:0;padding:0;
+}
+.lg-archive-page .lg-archive-related{margin-top:16px}
+.lg-archive-page .lg-archive-quote-summary{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;
+ background:var(--archive-border);margin:0 0 14px;
+}
+.lg-archive-page .lg-archive-quote-summary>div{padding:12px 14px;background:var(--archive-tint)}
+.lg-archive-page .lg-archive-quote-summary small{display:block;color:var(--archive-muted)}
+.lg-archive-page .lg-archive-quote-summary>div>small:first-child{margin-bottom:4px}
+.lg-archive-page .lg-archive-rate-history{padding:16px 18px}
+.lg-archive-page .lg-archive-rate-history>h3{margin:0 0 12px}
+.lg-archive-page .lg-archive-rate-history details{margin-top:12px}
+.lg-archive-page .lg-archive-technical{margin-top:16px}
+@media(max-width:640px){
+ .lg-archive-page .lg-archive-header{padding:14px}
+ .lg-archive-page .lg-archive-section-heading{padding:11px 13px}
+ .lg-archive-page .lg-archive-list :is(td,th){padding:8px 10px}
+}

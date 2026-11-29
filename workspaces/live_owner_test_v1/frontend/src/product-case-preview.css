@@ -1,0 +1,13 @@
+.product-case-preview > .content {
+  padding-block: 24px;
+}
+
+.product-case-preview .case-assist {
+  inset-block: var(--preview-drawer-top, 0px) auto;
+  height: var(--preview-drawer-height, 100dvh);
+  max-height: var(--preview-drawer-height, 100dvh);
+}
+
+.product-case-preview .case-assist > header {
+  flex-shrink: 0;
+}

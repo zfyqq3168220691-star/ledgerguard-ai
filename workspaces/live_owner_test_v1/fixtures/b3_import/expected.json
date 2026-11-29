@@ -1,0 +1,10 @@
+{
+  "version": "b3-demo-v1",
+  "rules": {
+    "B3-DEMO-FEE-0": "NO_ISSUE_FOUND",
+    "B3-DEMO-FEE-1": "MISMATCH",
+    "B3-DEMO-FEE-2": "INSUFFICIENT_EVIDENCE"
+  },
+  "arithmetic": "100 * .20 = 20.00; reported 21.00 is a difference; missing completion remains unknown",
+  "financial_approval": "NOT_GRANTED"
+}

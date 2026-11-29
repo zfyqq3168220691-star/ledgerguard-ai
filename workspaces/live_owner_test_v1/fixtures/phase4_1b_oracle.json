@@ -1,0 +1,34 @@
+{
+  "version": "phase4.1b-oracle-v1",
+  "real_request": {
+    "id": "REQ-60f19e37748c7b1e",
+    "requested_qty": "10000",
+    "completed_qty": "100",
+    "expected_http": 409,
+    "code": "UNSUPPORTED_PARTIAL_FULFILLMENT"
+  },
+  "generated": {
+    "qty": "100",
+    "price": "0.20",
+    "amount": "20.00",
+    "initial": "NO_ISSUE_FOUND"
+  },
+  "conflict90": {
+    "amount_unchanged": "20.00",
+    "result": "MISMATCH",
+    "required_code": "R_QTY",
+    "closure": "BLOCKED"
+  },
+  "resolved100": {
+    "result": "NO_ISSUE_FOUND",
+    "closure_scope": "QUANTITY_CONFLICT_ONLY",
+    "financial_approval": "NOT_GRANTED"
+  },
+  "unresolved90": {
+    "result": "MISMATCH",
+    "human_status": "NEED_MORE_EVIDENCE",
+    "closure": "BLOCKED"
+  },
+  "imported_fee_0005": "RETAINED_ORIGINAL_FLOW",
+  "paid_calls": 0
+}

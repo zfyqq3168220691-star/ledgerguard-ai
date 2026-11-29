@@ -1,0 +1,38 @@
+.hero-copy .button-primary {
+  min-height: 3.45rem;
+  padding-inline: 1.2rem;
+  font-size: 1.025rem;
+}
+
+.app-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  min-height: max(calc(var(--case-preview-height, 0px) + 2px), 37.5rem);
+  border: 1px solid #393b46;
+  border-radius: .85rem;
+  background: #0a0a0b;
+  box-shadow: 0 1.5rem 4rem #0008;
+  transform-origin: center top;
+}
+
+.demo-login {
+  display: flex;
+  justify-content: flex-end;
+  padding: .95rem clamp(.8rem, 2vw, 1.35rem);
+  border-top: 1px solid var(--soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-preview {
+    transform: translateY(calc((1 - var(--settle)) * 26px)) rotateX(calc((1 - var(--settle)) * 7deg));
+  }
+}
+
+@media (max-width: 41rem) {
+  .app-preview { min-height: max(calc(var(--case-preview-height, 0px) + 2px), 46.5rem); }
+  @media (prefers-reduced-motion: no-preference) {
+    .app-preview { transform: translateY(calc((1 - var(--settle)) * 12px)); }
+  }
+}

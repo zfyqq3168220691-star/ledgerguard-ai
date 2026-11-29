@@ -1,0 +1,118 @@
+{
+  "task": {
+    "organization_id": "ORG-01",
+    "warehouse_id": "WH-LA01",
+    "period_start": "2026-09-01",
+    "period_end": "2026-09-30",
+    "timezone": "America/Los_Angeles"
+  },
+  "data": {
+    "fee_charges": [
+      {
+        "organization_id": "ORG-01",
+        "warehouse_id": "WH-LA01",
+        "charge_id": "FEE-0005",
+        "sho_id": "SHO-0005",
+        "operation_id": "OP-0005",
+        "sku": "SKU-02",
+        "fee_description": "重新贴标",
+        "fee_type_code": "RELABELING",
+        "fee_qty": "100",
+        "unit": "PC",
+        "unit_price": "0.20",
+        "amount_ex_tax": "20.00",
+        "currency": "USD",
+        "charge_date": "2026-09-11",
+        "is_invoiced": false,
+        "note": "合成数据",
+        "source_ref": {
+          "file": "sample.xlsx",
+          "sheet": "fee_charges",
+          "row": 7,
+          "sha256": "d90bfb860758ce17cf50eb81dab1e852043ee0da6f616d14a0d22963fbe77f7a",
+          "source_type": "fee_charges",
+          "source_record_id": "FEE-0005"
+        }
+      }
+    ],
+    "service_orders": [
+      {
+        "organization_id": "ORG-01",
+        "warehouse_id": "WH-LA01",
+        "sho_id": "SHO-0005",
+        "fee_type_code": "RELABELING",
+        "status": "DONE",
+        "requested_at": "2026-09-05T10:00:00Z",
+        "source_ref": {
+          "file": "sample.xlsx",
+          "sheet": "service_orders",
+          "row": 7,
+          "sha256": "d90bfb860758ce17cf50eb81dab1e852043ee0da6f616d14a0d22963fbe77f7a",
+          "source_type": "service_orders",
+          "source_record_id": "SHO-0005"
+        }
+      }
+    ],
+    "service_order_lines": [
+      {
+        "line_id": "LINE-0005",
+        "sho_id": "SHO-0005",
+        "sku": "SKU-02",
+        "sku_qty": "100",
+        "fee_qty": "100",
+        "source_ref": {
+          "file": "sample.xlsx",
+          "sheet": "service_order_lines",
+          "row": 7,
+          "sha256": "d90bfb860758ce17cf50eb81dab1e852043ee0da6f616d14a0d22963fbe77f7a",
+          "source_type": "service_order_lines",
+          "source_record_id": "LINE-0005"
+        }
+      }
+    ],
+    "wms_operations": [
+      {
+        "organization_id": "ORG-01",
+        "warehouse_id": "WH-LA01",
+        "operation_id": "OP-0005",
+        "sho_id": "SHO-0005",
+        "sku": "SKU-02",
+        "fee_type_code": "RELABELING",
+        "status": "DONE",
+        "completed_qty": null,
+        "completed_at": "2026-09-10T18:00:00Z",
+        "note": "合成作业记录",
+        "source_ref": {
+          "file": "sample.xlsx",
+          "sheet": "wms_operations",
+          "row": 7,
+          "sha256": "d90bfb860758ce17cf50eb81dab1e852043ee0da6f616d14a0d22963fbe77f7a",
+          "source_type": "wms_operations",
+          "source_record_id": "OP-0005"
+        }
+      }
+    ],
+    "rate_cards": [
+      {
+        "organization_id": "ORG-01",
+        "warehouse_id": "WH-LA01",
+        "rate_id": "RATE-01",
+        "fee_type_code": "RELABELING",
+        "unit": "PC",
+        "currency": "USD",
+        "unit_price": "0.20",
+        "effective_from": "2026-09-01",
+        "effective_to": "2026-09-30",
+        "source_ref": {
+          "file": "sample.xlsx",
+          "sheet": "rate_cards",
+          "row": 2,
+          "sha256": "d90bfb860758ce17cf50eb81dab1e852043ee0da6f616d14a0d22963fbe77f7a",
+          "source_type": "rate_cards",
+          "source_record_id": "RATE-01"
+        }
+      }
+    ]
+  },
+  "charge_id": "FEE-0005"
+}

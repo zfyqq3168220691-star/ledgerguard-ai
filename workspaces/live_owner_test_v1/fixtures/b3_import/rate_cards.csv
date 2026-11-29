@@ -1,0 +1,2 @@
+organization_id,warehouse_id,rate_id,fee_type_code,unit,currency,unit_price,effective_from,effective_to
+ORG-01,WH-LA01,B3-DEMO-RATE,RELABELING,PC,USD,0.20,2026-09-01,2026-09-30
