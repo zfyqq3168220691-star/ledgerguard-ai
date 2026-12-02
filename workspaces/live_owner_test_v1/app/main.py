@@ -7,6 +7,7 @@ from pydantic import ValidationError
 from . import core as c,schemas as m,upstream as u,auth,audit,collaboration as f,demo,billing,conflict,disposition as disp,classified_evidence as ce,batch_import,operations
 from . import rate_history,periods
 from . import accounts,attachments,maintenance,coverage,handoff,workbench,batch_audit
+from . import evidence_review
 
 ACTIONS={
  'prepare_handoff':('FINANCE',None,handoff.Prepare,handoff.prepare),
@@ -60,7 +61,7 @@ ACTIONS={
  'review_case':('FINANCE','case',m.Review,audit.review),
  'open_ticket':('FINANCE','case',m.Ticket,f.open_ticket),
  'submit_evidence':('WAREHOUSE','ticket',m.Evidence,f.submit),
- 'decide_evidence':('FINANCE','ticket',m.Decision,f.decide),
+ 'decide_evidence':('FINANCE','ticket',evidence_review.Decision,f.decide),
  'reaudit':('FINANCE','ticket',m.Empty,f.reaudit),
  'close_ticket':('SUPERVISOR','ticket',m.Empty,f.close),
  'load_import_demo':('FINANCE',None,m.Empty,demo.load_imported),
@@ -81,6 +82,10 @@ def create_app(db_path,origin='http://127.0.0.1:18210',testing=False):
  install_investigation(app,db_path,testing)
  from evidence_tasks.api import install as install_evidence_tasks
  install_evidence_tasks(app,db_path)
+ from .evidence_review import install as install_evidence_review
+ install_evidence_review(app,db_path)
+ from .agent_batches import install as install_agent_batches
+ install_agent_batches(app,db_path)
  @app.exception_handler(billing.BillingBlocked)
  async def billing_blocked(request,exc):return JSONResponse({'detail':exc.detail,'billing':exc.billing},status_code=exc.status_code)
  @app.get('/api/v2/billing/{ident}')

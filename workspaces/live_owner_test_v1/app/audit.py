@@ -96,7 +96,7 @@ def open_case(db,user,f,target):
  u.key(db,'case',target['object_id'],case);return case
 def revise_case(db,user,case,data,refs=None):
  return c.add(db,user,'case',{**case['data'],**data},case,{'charge':case['data']['charge_version_id'],'input':data.get('input_id',case['data']['input_id']),'run':data.get('run_id',case['data']['run_id']),**(refs or {})},parent=case)
-def review(db,user,f,target):
+def review(db,user,f,target,*,automation=None):
  require_current(db,target)
  if target['data'].get('evidence_status') in ('LATER_EVIDENCE_PENDING_REVIEW','CONFLICT_INPUT_PENDING'):c.fail('LATER_EVIDENCE_REVIEW_REQUIRED')
  if f.run_id!=target['data']['run_id']:c.fail('RUN_VERSION_MISMATCH')
@@ -110,8 +110,8 @@ def review(db,user,f,target):
  if f.decision in ('CONFIRMED_EXCEPTION','DISMISSED_EXCEPTION') and not findings:c.fail('NO_FINDING_TO_REVIEW',422)
  if f.finding_code is not None and f.finding_code not in {str(i) for i in range(len(findings))}:c.fail('INVALID_FINDING_REFERENCE',422)
  ids=[f.finding_code] if f.finding_code is not None else [str(i) for i in range(len(findings))]
- rev=c.add(db,user,'review',{'case_object_id':target['object_id'],'run_id':r['id'],'input_id':target['data']['input_id'],'decision':f.decision,'finding_indices':ids,'reason':user['reason'],'financial_approval':'NOT_GRANTED'},target,{'run':r['id'],'input':target['data']['input_id']})
- result_case=revise_case(db,user,target,{'review_status':f.decision,'latest_review_id':rev['id']},{'review':rev['id']})
+ rev=c.add(db,user,'review',{'case_object_id':target['object_id'],'run_id':r['id'],'input_id':target['data']['input_id'],'decision':f.decision,'finding_indices':ids,'reason':user['reason'],'financial_approval':'NOT_GRANTED','reviewer_type':'AGENT' if automation else 'HUMAN',**({'automation':automation} if automation else {})},target,{'run':r['id'],'input':target['data']['input_id']})
+ result_case=revise_case(db,user,target,{'review_status':f.decision,'latest_review_id':rev['id'],'review_executor':'AGENT' if automation else 'HUMAN'},{'review':rev['id']})
  if ticket and f.decision in ('EVIDENCE_GAP_RESOLVED','NEED_MORE_EVIDENCE'):
   c.add(db,user,'ticket',{**ticket['data'],'status':'AWAITING_SUPERVISOR' if f.decision=='EVIDENCE_GAP_RESOLVED' else 'WAITING_EVIDENCE','latest_review_id':rev['id']},ticket,{'review':rev['id']},parent=ticket)
  return result_case

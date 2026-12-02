@@ -24,9 +24,31 @@ STEP={
  'close_disposition':'结案','return_disposition':'退回财务',
 }
 SAFE_WAREHOUSE={'ticket','evidence_request','submission','late_submission','typed_material','typed_submission','typed_decision','evidence_decision','work','request','line','handoff_item','responsibility'}
+EVENT.update({'agent_review_case':'Agent 自动复核','agent_request_evidence':'Agent 发起标准补证'})
 QFIELDS={'completed_qty','fee_qty','requested_qty','operation_id','sho_id','sku','status','document_ref','evidence_ref','completed_at'}
 def label(value):return TEXT.get(value,value or '不适用')
 def scope(r):return tuple(r[k] for k in ('tenant_id','organization_id','customer_id','warehouse_id'))
+
+def filter_rows(projection,items,filters):
+ """Shared list selection for the workbench and cross-page batch selection."""
+ view=filters.get('view','all')
+ views={'mine':'mine','waiting':'waiting_others','attention':'flags','recent':'recent','done':'done','stale':'stale'}
+ if view!='all' and view not in views:c.fail('INVALID_WORKBENCH_VIEW',422)
+ for key in ('created_from','created_to','updated_from','updated_to'):
+  if filters.get(key):
+   try:date.fromisoformat(filters[key])
+   except ValueError:c.fail('INVALID_WORKBENCH_DATE',422)
+ for prefix in ('created','updated'):
+  if filters.get(prefix+'_from') and filters.get(prefix+'_to') and filters[prefix+'_from']>filters[prefix+'_to']:c.fail('INVALID_WORKBENCH_DATE',422)
+ selected=[]
+ for row in items:
+  if any(filters.get(key) and row[field]!=filters[key] for key,field in [('customer','customer_id'),('warehouse','warehouse_id'),('owner','owner_id'),('kind','kind'),('status','status')]):continue
+  if filters.get('q') and filters['q'].casefold() not in c.canonical([row['id'],row['ids'],row['customer_name'],[x['object_id'] for x in projection.linked(projection.heads[row['id']])[0].values() if x['kind'].startswith('handoff_')]]).casefold():continue
+  if any(filters.get(prefix+'_from') and row[prefix+'_at'][:10]<filters[prefix+'_from'] or filters.get(prefix+'_to') and row[prefix+'_at'][:10]>filters[prefix+'_to'] for prefix in ('created','updated')):continue
+  if view!='all' and not bool(row[views[view]]):continue
+  selected.append(row)
+ selected.sort(key=lambda row:(row['updated_at'],row['id']),reverse=True)
+ return selected
 
 class Projection:
  def __init__(self,db,user):
@@ -43,6 +65,7 @@ class Projection:
   r=self.heads.get(ident) or self.rows.get(ident)
   if not r:c.fail('NOT_FOUND',404)
   if r['kind']=='handoff_item':r=self.heads.get(r['data']['source_object_id'])
+  elif self.user['role']=='SUPERVISOR' and r['kind'] in ('quote','request','billing_period'):return self.heads[r['object_id']]
   elif r['kind'] not in ('case','coverage_finding'):r=self.heads.get(r['data'].get('case_object_id'))
   if not r or r['kind'] not in ('case','coverage_finding') or not self.root_allowed(r):c.fail('NOT_FOUND',404)
   return self.heads[r['object_id']]
@@ -56,7 +79,9 @@ class Projection:
     if who==self.user['id']:return True
    if child['kind']=='handoff_item' and child['data']['source_object_id']==r['object_id'] and c.permitted(self.db,self.user,child):return True
   return any(x['created_by']==self.user['id'] and x['data'].get('case_object_id')==r['object_id'] and x['kind'] in ('submission','late_submission','typed_material') for x in self.rows.values())
- def roots(self):return [r for r in self.heads.values() if r['kind'] in ('case','coverage_finding') and self.root_allowed(r)]
+ def roots(self):
+  from .role_tasks import listed
+  return [r for r in self.heads.values() if r['kind'] in ('case','coverage_finding') and self.root_allowed(r) or self.user['role']=='SUPERVISOR' and listed(self.db,self.user,r)]
  def linked(self,root):
   selected={r['id']:r for r in self.rows.values() if scope(r)==scope(root) and (r['object_id']==root['object_id'] or r['data'].get('case_object_id')==root['object_id'])}
   items=[r for r in self.heads.values() if r['kind']=='handoff_item' and r['data']['source_object_id']==root['object_id']]
@@ -102,6 +127,9 @@ class Projection:
   if self.warehouse and r['kind'] not in SAFE_WAREHOUSE:return None
   return {'id':r['id'],'object_id':r['object_id'],'kind':r['kind'],'version':r['version'],'relation':relation,'created_at':r['created_at'],'actor':r['created_by'],'role':c.creator_role(self.db,r),'state':label(r['data'].get('status'))}
  def build(self,root,detail=False):
+  if root['kind'] in ('quote','request','billing_period'):
+   from .role_tasks import row
+   return row(self.db,self.user,root)
   rows,items=self.linked(root);objects={r['object_id'] for r in rows.values()};is_case=root['kind']=='case';v=audit.view(self.db,self.user,root) if is_case else None
   tasks=[x for x in self.queue if x['record']['object_id'] in objects and x['record']['kind'] in ('case','ticket','evidence_request','handoff_item','coverage_finding')]
   for task in tasks:
@@ -265,6 +293,7 @@ class Projection:
     '原报价适用性待确认' if quote_block else '履约或其他来源已更新' if branch=='STALE' else findings[0]['explanation'] if findings else wf['title'])
   else:result['business_issue']=issue
   if detail:result.update(verification=verification,disposition_note=disposition_note,quote_block=quote_block)
+  if is_case:result['review_executor']=root['data'].get('review_executor','HUMAN')
   if detail:result.update(actions=actions,business_actions=business_actions,assignees=assignees,submitted_evidence=submitted,workflow_note=v['workflow']['last_return_reason'] if is_case else None,disposition_basis=p['data']['basis'] if is_case and not self.warehouse and p else None,tasks=[{'id':x['record']['object_id'],'version':x['record']['version'],'stage':label(x['stage']),'owner':x['assignee'],'role':x['required_role'],'due_at':x['due_at']} for x in tasks],progress=progress+[{'phase':'外部交接','state':'STALE' if stale_package and not any(p['current'] for p in packages) else 'WAITING_OTHER' if waiting_external else 'IN_PROGRESS' if packages else 'NOT_APPLICABLE','explanation':dimensions['handoff']}],field_changes=changes,input_versions=versions,current_input_id=accepted_id,current_run_id=rule_id,evidence=evidence,candidate_materials=candidates,findings=findings,timeline=timeline,handoffs=packages,related_objects=[link for r in rows.values() if (link:=self.link(r))],history_note='仅展示持久化关联；无独立事件的历史版本可在来源中查看，历史记录暂不可关联时不虚构步骤。',context_help=self.help(root['kind'],bool(returned)))
   return result
  def help(self,kind,returned=False):
@@ -289,12 +318,8 @@ def install(app,path):
   if created_from and created_to and created_from>created_to or updated_from and updated_to and updated_from>updated_to:c.fail('INVALID_WORKBENCH_DATE',422)
   db,user=begin(request)
   try:
-   projection=Projection(db,user);items=[projection.build(r) for r in projection.roots()];filtered=[]
-   for r in items:
-    if customer and r['customer_id']!=customer or warehouse and r['warehouse_id']!=warehouse or owner and r['owner_id']!=owner or kind and r['kind']!=kind or status and r['status']!=status:continue
-    if q and q.casefold() not in c.canonical([r['id'],r['ids'],r['customer_name'],[x['object_id'] for x in projection.linked(projection.heads[r['id']])[0].values() if x['kind'].startswith('handoff_')]]).casefold():continue
-    if any(a and r[field][:10]<a or b and r[field][:10]>b for field,a,b in [('created_at',created_from,created_to),('updated_at',updated_from,updated_to)]):continue
-    filtered.append(r)
+   projection=Projection(db,user);items=[projection.build(r) for r in projection.roots()]
+   filtered=filter_rows(projection,items,dict(q=q,customer=customer,warehouse=warehouse,owner=owner,kind=kind,status=status,view='all',created_from=created_from,created_to=created_to,updated_from=updated_from,updated_to=updated_to))
    counts={'all':len(filtered),**{name:sum(bool(r[field]) for r in filtered) for name,field in [('mine','mine'),('waiting','waiting_others'),('attention','flags'),('recent','recent'),('done','done'),('stale','stale')]}}
    choices=filtered;filtered=[r for r in filtered if view=='all' or bool(r[{'mine':'mine','waiting':'waiting_others','attention':'flags','recent':'recent','done':'done','stale':'stale'}[view]])];filtered.sort(key=lambda r:(r['updated_at'],r['id']),reverse=True)
    owner_options=sorted({(r['owner_id'],r['owner_label']) for r in items if r['owner_id']})

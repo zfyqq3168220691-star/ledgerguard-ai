@@ -1,12 +1,14 @@
 import {foundationKeys,secondaryKeys,primaryKeys,navItems,labelFor,businessHome,businessKeys,type DisplayMode} from './navigation'
 type Props={mode:DisplayMode;module:string;role?:string;onNavigate:(key:string)=>void}
 export default function Sidebar({mode,module,role,onNavigate}:Props){
- const button=(key:string)=> <button type="button" key={key} className={module===key?'active':''} aria-current={module===key?'page':undefined} onClick={()=>onNavigate(key)}>{labelFor(key,mode)}</button>
+ const button=(key:string)=> <button type="button" key={key} className={module===key?'active':''} aria-current={module===key?'page':undefined} onClick={()=>onNavigate(key)}>{labelFor(key,mode,role)}</button>
  const group=(name:string,keys:string[])=> <details className="navigation-group" open={keys.includes(module)||undefined}><summary>{name}</summary><div>{keys.map(button)}</div></details>
  const home=mode==='business'?businessHome(role):'overview'
  if(mode==='business'){
   const keys=businessKeys(role)
-  const groups=[
+  const groups=role==='SUPERVISOR'?[
+   ['审批办理',['workbench','contracts','requests','periods']],['支持',['knowledge','help']]
+  ] as const:[
    ['费用稽核',['workbench','imports','billing','audit','periods','handoff']],
    ['业务档案',['customers','contracts','requests','work']],
    ['支持',['admin','knowledge','help']]

@@ -46,7 +46,7 @@ class AIService:
                 'limits':{'input_tokens':self.config.max_input_tokens,'output_tokens':self.config.max_output_tokens,'calls':self.config.max_calls,
                           'concurrent':self.config.max_concurrent,'request_usd':str(self.config.max_request_usd),'total_usd':str(self.config.max_total_usd)},'stats':stats}
 
-    def generate(self, system, user):
+    def generate(self, system, user, *, json_mode=False):
         rid='AI-'+uuid.uuid4().hex; started=time.monotonic(); attempts=0; retries=0; usage=None; estimated=None; spent=Decimal('0'); reserve=Decimal('0'); begun=False
         try:
             if not self.config.enabled: raise AIError('PROVIDER_DISABLED')
@@ -57,6 +57,7 @@ class AIService:
             pricing.check_fresh()
             payload={'model':self.config.model,'messages':[{'role':'system','content':system},{'role':'user','content':user}],
                      'stream':False,'thinking':{'type':'disabled'},'max_tokens':self.config.max_output_tokens}
+            if json_mode: payload['response_format']={'type':'json_object'}
             upper=len(json.dumps(payload,ensure_ascii=False).encode())+2048
             if upper>self.config.max_input_tokens: raise AIError('INPUT_LIMIT')
             per_attempt=pricing.cost(self.config.model, self.config.max_input_tokens,self.config.max_output_tokens)

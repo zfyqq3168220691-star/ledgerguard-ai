@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {modelAvailability,modelError} from './modelErrors'
 import {auditSummary} from './caseAuditSummary'
+import FinanceEvidenceReview from './FinanceEvidenceReview'
 
 type RecordData=Record<string,any>
 type Props={
@@ -26,6 +27,7 @@ export default function CaseEvidenceAssist({caseView,role,api,onClose,onEvidence
  const [loadingSource,setLoadingSource]=useState(false)
 
  const warehouse=role==='WAREHOUSE'
+ const financeReview=role==='FINANCE'&&caseView.business_actions.some((a:RecordData)=>a.action==='decide_evidence'&&a.enabled)
  const title=(warehouse?caseView.ids.operation_id:caseView.ids.charge_id)||caseView.id
  const input=caseView.input_versions.find((item:RecordData)=>item.input_id===caseView.current_input_id)
  const sourceRecord=caseView.related_objects.find((item:RecordData)=>item.id===input?.source_version)
@@ -83,20 +85,21 @@ export default function CaseEvidenceAssist({caseView,role,api,onClose,onEvidence
  return <dialog ref={dialog} className="case-assist" aria-labelledby="case-assist-title" onCancel={event=>{event.preventDefault();onClose()}}>
   <header><div><h2 id="case-assist-title">核对证据</h2><p>{title} · {caseView.customer_name}</p></div><button type="button" className="link" autoFocus onClick={onClose}>关闭侧栏</button></header>
   <div className="case-assist-body">
-   <section aria-label="核对结论" className="case-review-result">
+   {financeReview&&<FinanceEvidenceReview caseView={caseView} api={api} status={status} onNext={onNext} blocked={nextUnavailable}/>}
+   {!financeReview&&<section aria-label="核对结论" className="case-review-result">
     <h3>{auditSummary(caseView,warehouse)}</h3>
     {quote&&<p>业务日期 {quote.business_day}，绑定报价 V{quote.bound_version}{quote.current_version!=null?`，当前报价 V${quote.current_version}`:''}{quote.current_status==='DRAFT'?'（草稿）':''}。</p>}
     {warehouse&&caseView.workflow_note&&<p>{caseView.workflow_note}</p>}
-   </section>
+   </section>}
    <section aria-label="当前依据"><h3>当前依据</h3>
     {input&&<dl><div><dt>采用的完工数量</dt><dd>{input.completed_qty==null?'待补充':`${input.completed_qty} 件`}</dd></div>{!warehouse&&caseView.amount&&<div><dt>原费用</dt><dd>{caseView.amount.original} {caseView.amount.currency}</dd></div>}{sourceRecord&&<div><dt>证据版本</dt><dd><button type="button" className="link" disabled={loadingSource} onClick={()=>source?setSource(null):void readSource(sourceRecord.id)}>{source?'收起原始来源':`查看原始来源 V${sourceRecord.version}`}</button></dd></div>}</dl>}
     {sourceError&&<p role="alert">{sourceError}</p>}
     {source&&<div aria-label="原始来源" aria-live="polite"><p>{source.location.file} / {source.location.sheet} / 第 {source.location.row} 行</p><dl>{Object.entries(source.fields).map(([key,value])=><div key={key}><dt>{({completed_qty:'完工数量',operation_id:'作业编号',document_ref:'凭证编号',completed_at:'完工时间'} as Record<string,string>)[key]||key}</dt><dd>{value==null?'未提供':String(value)}</dd></div>)}</dl></div>}
     <button type="button" className="link" onClick={onEvidence}>查看本案证据与版本</button>
    </section>
-   <section aria-label="后续处理"><h3>下一步</h3><p>{caseView.status_label}{caseView.owner_id?` · ${caseView.owner_label} ${caseView.owner_id}`:''}</p>{next&&<button type="button" disabled={!!nextBlocked} onClick={()=>onNext(next)}>{next.label}</button>}{nextBlocked&&<small role="status">{nextBlocked}</small>}</section>
+   {!financeReview&&<section aria-label="后续处理"><h3>下一步</h3><p>{caseView.status_label}{caseView.owner_id?` · ${caseView.owner_label} ${caseView.owner_id}`:''}</p>{next&&<button type="button" disabled={!!nextBlocked} onClick={()=>onNext(next)}>{next.label}</button>}{nextBlocked&&<small role="status">{nextBlocked}</small>}</section>}
    {findings.length>0&&<details className="case-review-details"><summary>{isHistorical?'历史规则明细':'规则明细'}（{findings.length}）</summary><ul>{findings.map((finding,index)=><li key={finding.code+index}>{finding.explanation}{!warehouse&&finding.expected!=null&&finding.actual!=null&&<small>预期 {finding.expected} · 原记录 {finding.actual}</small>}</li>)}</ul></details>}
-   {!status?.offline_business_queries&&<section aria-label="AI核对建议"><h3>进一步核对</h3>
+   {!financeReview&&!status?.offline_business_queries&&<section aria-label="AI核对建议"><h3>进一步核对</h3>
     <button type="button" disabled={busy||!ready} onClick={ask}>{busy?'正在核对…':'获取 AI 核对建议'}</button>{unavailable&&<small role="status">{unavailable}</small>}
     {error&&<p role="alert" className="error">{error}</p>}
     {answer&&<div aria-live="polite">

@@ -31,3 +31,8 @@ audit_result来自确定性规则，主要是NO_ISSUE_FOUND、MISMATCH和INSUFFI
 ## dates | 日期、单位和币种
 
 service_day或charge_date用于确定计费日期与适用报价；valid_from/valid_to是报价有效期。completed_at必须带时区，系统按仓库业务时区核对是否晚于计费日，不能为了消除提示随意改时区。unit当前PC，currency当前USD，净额不含税，不进行税额判断。
+
+
+## verification_states | 来源核验状态与报价历史
+
+quantity_validation 的 SIMULATED_ATTESTED 表示当前数据集中的仓库责任人已核对完工来源；SIMULATED_ACCEPTED 表示该数量凭证已由财务人工接纳。两者均可作为本项目常规复核的已有核验记录；UNVERIFIED 不可。该状态不等于现实企业凭证真实性证明。费用状态 IMPORTED_UNVERIFIED 表示导入费用尚未完成本次稽核复核，不应据此否定关联履约已有的核验记录。报价历史保留草稿等旧版本；同一报价对象的历史 DRAFT 与当前 ACTIVE 并存是版本轨迹，不单独构成冲突。应按同一个 record_ref 关联字段，并核对 is_current_version、业务日期和后端适用性结果；当前重叠报价、未批准变更及适用性未确认仍须人工处理。

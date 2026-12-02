@@ -12,7 +12,9 @@ from . import responsibility as responsibility_reader
 ORDER=[FEE,APP,QUOTE,WORK,AUDIT,CASE,COV,HAND,responsibility_reader.READ]
 MESSAGES={'COMPLETED':'本次所选目标的必需证据契约已满足；不表示收费获批或案件结案。','PARTIAL':'部分目标已取得有效证据，仍有目标缺少必要事实，请查看下方缺口。','INSUFFICIENT_EVIDENCE':'已取得部分来源，但当前证据或业务含义不足以满足所选目标。','CONFLICTING_EVIDENCE':'取得的明确来源存在阻断差异，请由业务人员核对；系统不会改账。','STALE_SOURCE':'来源版本或上游依据已变化，旧证据不能直接满足当前目标。','DATA_UNAVAILABLE':'当前授权工具或数据不足，无法取得必需字段；不代表记录在其他范围不存在。','PERMISSION_DENIED':'所选目标中存在当前身份无权读取的部分，仅显示获准内容。','AMBIGUOUS_RELATION':'存在多个候选或关联不明，系统未自动确定收费归属。','BUDGET_EXHAUSTED':'达到固定查询或时间上限，未取得的目标保持未完成。','INVALID_TASK':'任务或目标不合法，请使用明确编号及支持的目标。'}
 class Engine:
- def __init__(self,path,store_path,policy=None,clock=time.monotonic):
+ def __init__(self,path,store_path,policy=None,clock=time.monotonic,rate_limit=12):
+  if not 1<=rate_limit<=60:raise ValueError('TASK_RATE_LIMIT_INVALID')
+  self.rate_limit=rate_limit
   self.path=path;self.store=Store(store_path);self.policy=policy or Policy();self.clock=clock;self.lock=threading.RLock();self.tools=Tools(path,lambda e:None);self.slots=threading.BoundedSemaphore(2);self.requests={}
  def execute(self,user,inp,key):
   if not isinstance(inp,TaskInput):inp=TaskInput.model_validate(inp)
@@ -21,7 +23,7 @@ class Engine:
    old=self.store.cached(user,scope,key,fp)
    if old:return self.read(user,old['task_id'])
    now=self.clock();calls=self.requests.setdefault(self.store.owner(user),[]);calls[:]=[t for t in calls if now-t<60]
-   if len(calls)>=12:raise HTTPException(429,'TASK_RATE_LIMIT')
+   if len(calls)>=self.rate_limit:raise HTTPException(429,'TASK_RATE_LIMIT')
    if not self.slots.acquire(False):raise HTTPException(429,'TASK_BUSY')
    calls.append(now)
   try:

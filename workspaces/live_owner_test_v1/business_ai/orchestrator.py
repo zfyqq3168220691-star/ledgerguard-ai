@@ -16,6 +16,17 @@ PROMPT='''你是LedgerGuard只读业务助手。只把给定facts和knowledge作
 class BusinessMock(MockTransport):
  def send(self,key,payload,timeout):
   data=json.loads(payload['messages'][1]['content'])
+  if data.get('kind')=='ROLE_WORKFLOW':
+   self.calls+=1;missing=[name for name in data['required_sources'] if name not in data['read_sources']]
+   if missing:text={'action':'QUERY','sources':missing[:2],'summary':'核对当前岗位所需来源'}
+   else:text={'action':'FINISH','resolution':'SUBMIT_EVIDENCE' if data['role']=='WAREHOUSE' and data['assessment']['ready'] else 'NEED_FACTS' if data['role']=='WAREHOUSE' else 'PREFLIGHT' if data['role']=='SUPERVISOR' else 'ACCESS_REPORT','source_ids':data['required_sources'],'knowledge_ids':[k['chunk_id'] for k in data['knowledge'] if k['title']=='岗位调查与协同办理'],'reason':'已核对当前岗位所需来源和办理条件，请按具体结论继续处理。','summary':'岗位调查完成'}
+   return {'model':payload['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(text,ensure_ascii=False)}}],'usage':{'prompt_tokens':100,'completion_tokens':150,'total_tokens':250}}
+  if data.get('kind')=='AUTONOMOUS_REVIEW':
+   self.calls+=1
+   missing=sorted(set(data['required_tools'])-set(data['queried_tools']))
+   if missing:text={'action':'QUERY','tools':missing[:2],'summary':'读取缺少的费用及报价来源'}
+   else:text={'action':'FINISH','resolution':data['policy']['allowed_action'],'fact_ids':[f['fact_id'] for f in data['facts'][:8]],'knowledge_ids':[k['chunk_id'] for k in data['knowledge'] if k['section_id']=='automation'],'semantic_flags':[],'reason':'已对照当前申请、费用、履约及报价，按授权策略处理常规事项。','summary':'六类依据核对完成'}
+   return {'model':payload['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(text,ensure_ascii=False)}}],'usage':{'prompt_tokens':100,'completion_tokens':150,'total_tokens':250}}
   if 'business' not in data:
    from rag.engine import KnowledgeMock
    return KnowledgeMock().send(key,payload,timeout)

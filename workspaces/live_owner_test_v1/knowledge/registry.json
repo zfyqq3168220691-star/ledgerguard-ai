@@ -19,16 +19,34 @@
       "source_hash": "48c2c7f421f3148abeb5689198d6f4f064daacb26ff0abd98a9aae091dcd8ae8",
       "approval_status": "IMPLEMENTER_CODE_REVIEWED_SYNTHETIC_HELP",
       "allow_external": true,
-      "approval_basis": "Owner Stage7.1B synthetic knowledge authorization + code/document review, not business expert approval"
+      "approval_basis": "Owner Stage7.1B synthetic knowledge authorization + code/document review, not business expert approval",
+      "origins": [
+        {
+          "path": "workspaces/system_stabilization_stage6_v1/app/billing.py",
+          "sha256": "14f77e2c05b3d3dd4595cd342afafeb8bdf496baee33a41b54b1cdd5bd57ac4f"
+        },
+        {
+          "path": "workspaces/system_stabilization_stage6_v1/app/core.py",
+          "sha256": "368a091fa6b7017dda7c3d1f54b15600e4060941e3138a8e43189a6cbe88aec8"
+        },
+        {
+          "path": "workspaces/system_stabilization_stage6_v1/app/coverage.py",
+          "sha256": "69a48428cf8a5e52fe95c9d163c295e4a1df566557d20be8c2bb4a931d5197c6"
+        },
+        {
+          "path": "workspaces/system_stabilization_stage6_v1/app/handoff.py",
+          "sha256": "30d5a3292fb1e433e40dc7e6bef79156e033615ce2f1a28faa738ff9f74d03f6"
+        }
+      ]
     },
     {
       "document_id": "lg-fields",
       "title": "字段字典与来源关系",
       "category": "FIELDS",
       "source_path": "fields.md",
-      "version": "7.1b-v1",
-      "effective_date": "2026-11-02",
-      "updated_at": "2026-11-02",
+      "version": "7.1b-v2",
+      "effective_date": "2026-12-02",
+      "updated_at": "2026-12-02",
       "status": "APPROVED",
       "applicable_role": [
         "FINANCE",
@@ -36,19 +54,29 @@
         "SUPERVISOR",
         "ADMIN"
       ],
-      "source_hash": "16a0f8de3870949de6ec573a9c7edf92cf244288c6d4ea2ae92ae2980638e7bb",
+      "source_hash": "7e67c2f58516332112c542c8212642d02b5ff5d137e5b78aa6c67cf4434997bd",
       "approval_status": "IMPLEMENTER_CODE_REVIEWED_SYNTHETIC_HELP",
       "allow_external": true,
-      "approval_basis": "Owner Stage7.1B synthetic knowledge authorization + code/document review, not business expert approval"
+      "approval_basis": "Owner Stage7.1B synthetic knowledge authorization + code/document review, not business expert approval",
+      "origins": [
+        {
+          "path": "workspaces/system_stabilization_stage6_v1/app/schemas.py",
+          "sha256": "61bdc4f5187e2194f752b56c5bc5e4ab96d11e4d99cf9a39d531f7076e37bdb1"
+        },
+        {
+          "path": "workspaces/system_stabilization_stage6_v1/app/audit.py",
+          "sha256": "3c39b4507fb45cf5f7c9a1f950e6938d120cf11bd16d5f4fb50f0ed67e1d4372"
+        }
+      ]
     },
     {
       "document_id": "lg-sop",
       "title": "统一平台操作手册",
       "category": "SOP",
       "source_path": "sop.md",
-      "version": "7.1b-v2",
-      "effective_date": "2026-11-02",
-      "updated_at": "2026-11-02",
+      "version": "7.1b-v3",
+      "effective_date": "2026-12-02",
+      "updated_at": "2026-12-02",
       "status": "APPROVED",
       "applicable_role": [
         "FINANCE",
@@ -56,10 +84,28 @@
         "SUPERVISOR",
         "ADMIN"
       ],
-      "source_hash": "edbad7c4cd644c6e3f1a063a8cfdcece469b7b1bdac6ad1537200e361cc5c780",
+      "source_hash": "f2d72425d5897752c8da6a92775121311f145c9e2c56384d8877ac0a460e9131",
       "approval_status": "IMPLEMENTER_CODE_REVIEWED_SYNTHETIC_HELP",
       "allow_external": true,
-      "approval_basis": "Owner Stage7.1B synthetic knowledge authorization + code/document review, not business expert approval"
+      "approval_basis": "User-approved delegated standard-review policy on 2026-12-02; synthetic business scope, not external financial authorization",
+      "origins": [
+        {
+          "path": "workspaces/system_stabilization_stage6_v1/frontend/src/HelpCenter.tsx",
+          "sha256": "bd0b9da90d5f642016081c9732157742d740e578aa1c3e74c243693d6c6dcd37"
+        },
+        {
+          "path": "workspaces/system_stabilization_stage6_v1/frontend/src/main.tsx",
+          "sha256": "bc43062e7ea15f654ae335e3aa1714b5e1d4d6d72f604d3903f4715f1ef3abbb"
+        },
+        {
+          "path": "workspaces/system_stabilization_stage6_v1/app/collaboration.py",
+          "sha256": "d475ade6c5820a5f7aca8030d9fdbd05be3377ecbbf8415ab56eaa9490a049fa"
+        },
+        {
+          "path": "workspaces/agent_live_retest_stage7_1d_3_v1/business_ai/tools.py",
+          "sha256": "7762dbc340da13b575f564773849036b086c7be4a0c6000a21bc586148298a98"
+        }
+      ]
     },
     {
       "document_id": "lg-exceptions",
@@ -79,7 +125,25 @@
       "source_hash": "5dcd9f6b347328c9b98dbc22e195aa85b282d1b7c3c18532c8ac7b6564d4241e",
       "approval_status": "IMPLEMENTER_CODE_REVIEWED_SYNTHETIC_HELP",
       "allow_external": true,
-      "approval_basis": "Owner Stage7.1B synthetic knowledge authorization + code/document review, not business expert approval"
+      "approval_basis": "Owner Stage7.1B synthetic knowledge authorization + code/document review, not business expert approval",
+      "origins": [
+        {
+          "path": "workspaces/system_stabilization_stage6_v1/app/billing.py",
+          "sha256": "14f77e2c05b3d3dd4595cd342afafeb8bdf496baee33a41b54b1cdd5bd57ac4f"
+        },
+        {
+          "path": "workspaces/system_stabilization_stage6_v1/app/collaboration.py",
+          "sha256": "d475ade6c5820a5f7aca8030d9fdbd05be3377ecbbf8415ab56eaa9490a049fa"
+        },
+        {
+          "path": "workspaces/system_stabilization_stage6_v1/app/handoff.py",
+          "sha256": "30d5a3292fb1e433e40dc7e6bef79156e033615ce2f1a28faa738ff9f74d03f6"
+        },
+        {
+          "path": "workspaces/agent_live_retest_stage7_1d_3_v1/business_ai/tools.py",
+          "sha256": "7762dbc340da13b575f564773849036b086c7be4a0c6000a21bc586148298a98"
+        }
+      ]
     },
     {
       "document_id": "lg-admin",
@@ -96,7 +160,17 @@
       "source_hash": "183a964d5e481fae2cc4338eaf2ea2fc009db3e3de06fbc4644d3e3050951dbd",
       "approval_status": "IMPLEMENTER_CODE_REVIEWED_SYNTHETIC_HELP",
       "allow_external": true,
-      "approval_basis": "Owner Stage7.1B synthetic knowledge authorization + code/document review, not business expert approval"
+      "approval_basis": "Owner Stage7.1B synthetic knowledge authorization + code/document review, not business expert approval",
+      "origins": [
+        {
+          "path": "workspaces/system_stabilization_stage6_v1/app/accounts.py",
+          "sha256": "348bc58a9e762ecf5ee45ba8909c9fb3aa1c7550fe4b06cb046601033b7e332a"
+        },
+        {
+          "path": "workspaces/system_stabilization_stage6_v1/app/maintenance.py",
+          "sha256": "cf95ef6453becce4c7012ecbfcd490a995439e2f1c807427ff7eca2c17ce3932"
+        }
+      ]
     },
     {
       "document_id": "lg-rules",
@@ -116,7 +190,17 @@
       "source_hash": "6cd7560a9d5b30b5d8f4bd0198c8bfb55c13e87a81f9776e2a5cbd302b84c085",
       "approval_status": "IMPLEMENTER_CODE_REVIEWED_SYNTHETIC_HELP",
       "allow_external": true,
-      "approval_basis": "Owner Stage7.1B synthetic knowledge authorization + code/document review, not business expert approval"
+      "approval_basis": "Owner Stage7.1B synthetic knowledge authorization + code/document review, not business expert approval",
+      "origins": [
+        {
+          "path": "workspaces/system_stabilization_stage6_v1/app/audit.py",
+          "sha256": "3c39b4507fb45cf5f7c9a1f950e6938d120cf11bd16d5f4fb50f0ed67e1d4372"
+        },
+        {
+          "path": "workspaces/phase3_5_1_v1/backend/knowledge/user_help/rules.json",
+          "sha256": "876a58f3421f15e3ef490810761186ef8dc015d4da925aacf0fa923bb18a51af"
+        }
+      ]
     }
   ],
   "business_expert_approval": "NOT_VERIFIED"

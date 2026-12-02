@@ -14,22 +14,26 @@ def open_ticket(db,user,f,target):
  if not assigned or assigned[0]!='WAREHOUSE' or not db.execute('SELECT 1 FROM grants WHERE user_id=? AND customer_id=? AND warehouse_id=?',(f.assignee,target['customer_id'],target['warehouse_id'])).fetchone():c.fail('ASSIGNEE_OUT_OF_SCOPE',422)
  t=c.add(db,user,'ticket',{'status':'WAITING_EVIDENCE','case_object_id':target['object_id'],'assignee':f.assignee,'input_id':target['data']['input_id'],'run_id':target['data']['run_id'],'latest_submission_id':None,'latest_review_id':None,'investigation_scope':target['data'].get('investigation_scope','COMPLETION_QUANTITY_EVIDENCE_GAP_ONLY')},target,{'case':target['id'],'run':run['id']})
  audit.revise_case(db,user,target,{'ticket_object_id':t['object_id']},{'ticket':t['id']});return t
-def submit(db,user,f,target):
+def submit(db,user,f,target,*,automation=None):
  u.state(target,['WAITING_EVIDENCE'])
  if target['data']['assignee']!=user['id']:c.fail('TICKET_NOT_ASSIGNED',403)
  case=case_for(db,user,target);audit.require_current(db,case)
  inp=c.get(db,user,case['data']['input_id'],'input');snap=inp['data']['snapshot'];w=c.get(db,user,snap['bindings']['work'],'work');op=snap['data']['wms_operations'][0]
  if f.work_id not in (w['id'],w['object_id']) or any(getattr(f,k)!=op[k] for k in ('operation_id','sho_id','sku')):c.fail('EVIDENCE_BUSINESS_LINK_MISMATCH',422)
- sub=c.add(db,user,'submission',{'case_object_id':case['object_id'],'ticket_object_id':target['object_id'],'input_id':inp['id'],'work_id':w['id'],'fields':f.model_dump(mode='json'),'status':'SUBMITTED','provenance':'SYNTHETIC_STRUCTURED_RECEIPT','supersedes_id':target['data']['latest_submission_id']},target,{'input':inp['id'],'work':w['id'],'ticket':target['id']})
+ sub=c.add(db,user,'submission',{'case_object_id':case['object_id'],'ticket_object_id':target['object_id'],'input_id':inp['id'],'work_id':w['id'],'fields':f.model_dump(mode='json'),'status':'SUBMITTED','provenance':'SYNTHETIC_STRUCTURED_RECEIPT','supersedes_id':target['data']['latest_submission_id'],'submission_method':automation['executor'] if automation else 'HUMAN',**({'automation':automation} if automation else {})},target,{'input':inp['id'],'work':w['id'],'ticket':target['id']})
  return ticket_version(db,user,target,{'status':'EVIDENCE_SUBMITTED','latest_submission_id':sub['id']},{'submission':sub['id']})
-def decide(db,user,f,target):
+def decide(db,user,f,target,*,automation=None):
  u.state(target,['EVIDENCE_SUBMITTED']);case=case_for(db,user,target);audit.require_current(db,case)
+ if f.review_basis_id:
+  from .evidence_review import validate_basis
+  review_context=validate_basis(db,user,case,f.review_basis_id)
+  if f.decision not in review_context['allowed_decisions']:c.fail('INCOMPLETE_EVIDENCE',422)
  if f.submission_id!=target['data']['latest_submission_id']:c.fail('SUBMISSION_VERSION_MISMATCH')
  sub=c.get(db,user,f.submission_id,'submission')
  if sub['data']['ticket_object_id']!=target['object_id'] or sub['data']['input_id']!=case['data']['input_id']:c.fail('CROSS_TASK_SUBMISSION',422)
  fields=sub['data']['fields']
  if f.decision=='ACCEPT' and fields['completed_qty'] is None:c.fail('INCOMPLETE_EVIDENCE',422)
- decision=c.add(db,user,'evidence_decision',{'case_object_id':case['object_id'],'submission_id':sub['id'],'decision':f.decision,'reason':user['reason'],'authorization_validation':'NOT_VERIFIED'},target,{'submission':sub['id']})
+ decision=c.add(db,user,'evidence_decision',{'case_object_id':case['object_id'],'submission_id':sub['id'],'decision':f.decision,'reason':user['reason'],'authorization_validation':'NOT_VERIFIED','reviewer_type':'AGENT' if automation else 'HUMAN',**({'automation':automation} if automation else {}),**({'review_basis_id':f.review_basis_id,'review_context':{'input_id':review_context['input_id'],'run_id':review_context['run_id'],'knowledge':[{'chunk_id':k['chunk_id'],'version':k['version'],'content_hash':k['content_hash']} for k in review_context['knowledge']]}} if f.review_basis_id else {})},target,{'submission':sub['id']})
  if f.decision=='RETURN':return ticket_version(db,user,target,{'status':'WAITING_EVIDENCE'},{'decision':decision['id']})
  oldinp=c.get(db,user,case['data']['input_id'],'input');oldwork=c.get(db,user,oldinp['data']['snapshot']['bindings']['work'],'work')
  # Only the one supplemented field changes. Source linkage is checked before acceptance.

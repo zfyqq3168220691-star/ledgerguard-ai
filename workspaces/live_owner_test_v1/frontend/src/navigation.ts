@@ -7,13 +7,15 @@ export const secondaryKeys=['mywork','audit','history','periods']
 export const internalKeys=['study','readiness','admin']
 const showcaseLabels:Record<string,string>={overview:'项目概览',evidence:'证据核查',handoff:'外部交接'}
 const businessLabels:Record<string,string>={workbench:'稽核案件',imports:'数据导入',customers:'客户档案',contracts:'合同报价',requests:'服务申请',billing:'费用台账',audit:'稽核记录',history:'业务记录查询',handoff:'结果交接',help:'操作手册'}
-export const labelFor=(key:string,mode:DisplayMode)=>mode==='business'&&businessLabels[key]||mode==='showcase'&&showcaseLabels[key]||navItems.find(n=>n[0]===key)?.[1]||'业务工作台'
+export const labelFor=(key:string,mode:DisplayMode,role?:string)=>mode==='business'&&key==='workbench'&&({SUPERVISOR:'审批中心',WAREHOUSE:'补证任务'} as Record<string,string>)[role||'']||mode==='business'&&businessLabels[key]||mode==='showcase'&&showcaseLabels[key]||navItems.find(n=>n[0]===key)?.[1]||'业务工作台'
 export const businessHome=(role?:string)=>role==='ADMIN'?'admin':'workbench'
 const commonBusinessKeys=['workbench','requests','work','knowledge','help']
 export const businessKeys=(role?:string)=>{
  if(role==='ADMIN')return ['admin','knowledge','help']
  if(role==='WAREHOUSE')return commonBusinessKeys
- return ['workbench','imports','billing','audit','periods','handoff','customers','contracts','requests','work','knowledge','help']
+ if(role==='SUPERVISOR')return ['workbench','contracts','requests','periods','knowledge','help']
+ if(role==='FINANCE')return ['workbench','imports','billing','audit','periods','handoff','customers','contracts','requests','work','knowledge','help']
+ return []
 }
 export function initialDisplayMode(search=location.search):DisplayMode{
  const p=new URLSearchParams(search)
